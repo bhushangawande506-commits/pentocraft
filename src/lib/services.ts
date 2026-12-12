@@ -17,7 +17,7 @@ export const SERVICE_DETAILS = [
       heading: "Hassle-free painting!",
       subheading: "Paint your home the way you imagine",
       points: [
-        "Expert color consultancy and guidance from a person having 30+ years of experience in the painting industry",
+        "Expert colour consultancy and guidance from a person having 30+ years of experience in the painting industry",
         "Get an exact quotation and estimate before painting",
         "Hassle-free painting, less dust and smooth operation",
         "Designer walls, POP false ceiling, stencil artwork, wood polish, we have it all covered",
@@ -32,11 +32,11 @@ export const SERVICE_DETAILS = [
     id: "exterior-painting",
     title: "Exterior painting",
     paragraphs: [
-      "We provide top-notch exterior painting services that protect and elevate the appearance of your home or building. Using durable, weather-resistant paints, our experienced team ensures long-lasting finishes that can withstand the elements while enhancing curb appeal.",
+      "We provide top-notch exterior painting services that protect and elevate the appearance of your home or building. Using durable, weather-resistant paints, our experienced team ensures long-lasting finishes that can withstand the elements while enhancing kerb appeal.",
     ],
     extra: {
       heading: "Transformative Painting Experience with Paintocraft",
-      text: "We offer a methodical exterior painting process that starts with a comprehensive consultation and surface examination. In order to fix flaws, surface preparation entails deft sanding and careful putty application. A high-quality primer is used to provide perfect adherence and a level surface. To add color and protection, selection of a unique paint palette is done by a color consultant. A striking makeover is achieved through meticulous painting and attention to detail. A thorough quality assessment marks the end of the procedure and guarantees the improved durability and appearance of the home.",
+      text: "We offer a methodical exterior painting process that starts with a comprehensive consultation and surface examination. In order to fix flaws, surface preparation entails deft sanding and careful putty application. A high-quality primer is used to provide perfect adherence and a level surface. To add colour and protection, selection of a unique paint palette is done by a colour consultant. A striking makeover is achieved through meticulous painting and attention to detail. A thorough quality assessment marks the end of the procedure and guarantees the improved durability and appearance of the home.",
     },
     file: "exterior-pink-maroon-house.jpg",
     alt: "House exterior painted in maroon and white",
@@ -46,7 +46,7 @@ export const SERVICE_DETAILS = [
     id: "designer-walls",
     title: "Designer walls",
     paragraphs: [
-      "We offer stunning designer wall services that bring creativity and style to your interiors. With a variety of textures, patterns, and finishes, our expert team creates unique, personalized wall designs that reflect your taste and enhance the ambiance of any room.",
+      "We offer stunning designer wall services that bring creativity and style to your interiors. With a variety of textures, patterns, and finishes, our expert team creates unique, personalised wall designs that reflect your taste and enhance the ambiance of any room.",
     ],
     file: "designer-wall-spiral-texture.jpg",
     alt: "Spiral textured designer wall",
@@ -55,7 +55,7 @@ export const SERVICE_DETAILS = [
     id: "waterproofing",
     title: "Waterproofing",
     paragraphs: [
-      "We specialize in professional waterproofing services to safeguard your home or building from moisture damage. Using advanced waterproofing techniques and high-quality materials, our team ensures effective protection against leaks, cracks, and dampness, enhancing the durability and longevity of your property.",
+      "We specialise in professional waterproofing services to safeguard your home or building from moisture damage. Using advanced waterproofing techniques and high-quality materials, our team ensures effective protection against leaks, cracks, and dampness, enhancing the durability and longevity of your property.",
     ],
     file: "service-waterproofing-terrace.jpg",
     alt: "Workers applying waterproofing on a terrace",

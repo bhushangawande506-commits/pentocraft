@@ -11,7 +11,6 @@ export const PROJECTS: Project[] = [
   { file: "project-geometric-wall-kharadi.jpg", type: "Designer wall", title: "Geometric wall design", area: "Kharadi", alt: "Geometric feature wall in Kharadi" },
   { file: "project-geometric-colour-wall.jpg", type: "Designer wall", alt: "Bold geometric colour wall" },
   { file: "designer-wall-orange-stripes.jpg", type: "Designer wall", alt: "Orange and cream striped wall" },
-  { file: "designer-wall-blue-stencil.jpg", type: "Designer wall", alt: "Blue stencil wall with white pattern" },
   { file: "designer-wall-grey-stencil-headboard.jpg", type: "Designer wall", alt: "Grey stencil pattern wall behind a bed headboard" },
   { file: "designer-wall-spiral-texture.jpg", type: "Designer wall", alt: "Spiral textured wall" },
   { file: "designer-wall-butterflies-white.jpg", type: "Designer wall", alt: "White wall with coloured butterfly artwork" },

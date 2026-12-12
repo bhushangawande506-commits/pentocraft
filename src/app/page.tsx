@@ -3,15 +3,10 @@ import Link from "next/link";
 import BookingForm from "@/components/BookingForm";
 import { ChapterTints, Reveal } from "@/components/Motion";
 import { colourOf, tint } from "@/lib/colours";
-import { FEATURED, MORE_WORK, PROCESS, SERVICES, SITE, waLink } from "@/lib/site";
+import { FEATURED, MORE_WORK, PROCESS, SERVICES, SITE, TRUST_POINTS, waLink } from "@/lib/site";
 import { IconArrow, IconBrush, IconCalc, IconPalette, IconPhone, IconWhatsApp, IconWind } from "@/components/Icons";
 
-const TRUST = [
-  { icon: IconBrush, text: "Asian Paints & Dulux experience" },
-  { icon: IconCalc, text: "Exact quotation in Excel" },
-  { icon: IconWind, text: "Less dust and mess, with our mechanized process" },
-  { icon: IconPalette, text: "Expert colour advice" },
-];
+const TRUST_ICONS = [IconBrush, IconCalc, IconWind, IconPalette];
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -58,12 +53,15 @@ export default function Home() {
       {/* Trust strip */}
       <section aria-label="Why choose us" className="border-y border-line">
         <ul className="wrap grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST.map(({ icon: Icon, text }) => (
+          {TRUST_POINTS.map((text, i) => {
+            const Icon = TRUST_ICONS[i];
+            return (
             <li key={text} className="flex items-start gap-3">
               <Icon className="mt-0.5 h-5 w-5 shrink-0" />
               <span className="text-sm font-medium leading-snug">{text}</span>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </section>
 
@@ -201,7 +199,7 @@ export default function Home() {
             <h2 id="about-h" className="h-lg mt-4">30+ years of <em>paint industry expertise</em></h2>
             <p lang="hi" className="mt-5 font-serif text-3xl leading-snug">अपने घर को सजाने का समय आ गया है!</p>
             <p className="mt-5 max-w-lg leading-relaxed text-muted">
-              With collaborations with industry leaders such as Asian Paints and Dulux (AkzoNobel), we simplify your painting journey. We manage budget, measurements and process with modern tools and give you a precise estimate in Excel. Our mechanized process keeps painting swift and hassle-free.
+              With collaborations with industry leaders such as Asian Paints and Dulux (AkzoNobel), we simplify your painting journey. We manage budget, measurements and process with modern tools and give you a precise estimate in Excel. Our mechanised process keeps painting swift and hassle-free.
             </p>
             <Link href="/about" className="btn btn-outline mt-7">Read our story <IconArrow className="h-4 w-4" /></Link>
           </Reveal>

@@ -11,3 +11,14 @@ Applied on the site in src/lib/services.ts. docs/content.md is kept as the origi
 7. "To add color and protection, Selection of unique paint palette is done by color consultant." -> "..., selection of a unique paint palette is done by a color consultant." (capital S mid-sentence, two missing articles)
 
 Not changed: colour/color and personalised/personalized spelling variants (not mistakes, but the site mixes them).
+8. About page: "Our mechanized process ensure swift and hassle-free painting" -> "Our mechanised process ensures swift and hassle-free painting" (verb agreement; British spelling)
+
+## Spelling consistency (British / Indian spelling in all visible text)
+
+- "color" -> "colour" (also "colors" -> "colours" in the About text; Expert colour consultancy; add colour and protection; a colour consultant)
+- "mechanized" -> "mechanised" (trust strip, process step "Sanding & putty", About teaser)
+- "personalized" -> "personalised" (Designer walls)
+- "specialize" -> "specialise" (Waterproofing)
+- "curb appeal" -> "kerb appeal" (Exterior painting, Home and Services)
+
+docs/content.md still has the original (American) spellings as the source record.

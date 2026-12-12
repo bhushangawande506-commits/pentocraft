@@ -31,7 +31,7 @@ export const SERVICES = [
   },
   {
     title: "Exterior painting",
-    text: "Exterior painting that protects and lifts the look of your home or building. We use durable, weather-resistant paints, and our experienced team delivers finishes that last and improve your curb appeal.",
+    text: "Exterior painting that protects and lifts the look of your home or building. We use durable, weather-resistant paints, and our experienced team delivers finishes that last and improve your kerb appeal.",
   },
   {
     title: "Designer walls",
@@ -49,7 +49,7 @@ export const SERVICES = [
 
 export const PROCESS = [
   { title: "Consultation & surface check", text: "We visit your home, listen to what you want and check the condition of your walls." },
-  { title: "Sanding & putty", text: "We sand the surfaces and fill uneven spots with putty. Our mechanized process keeps dust and mess low." },
+  { title: "Sanding & putty", text: "We sand the surfaces and fill uneven spots with putty. Our mechanised process keeps dust and mess low." },
   { title: "Primer", text: "The right primer goes on first, so the paint goes on evenly." },
   { title: "Colour consultation", text: "Expert colour guidance from someone with 30+ years in the paint industry." },
   { title: "Painting", text: "We apply your chosen colours and finishes with care, from plain walls to designer finishes." },
@@ -68,3 +68,21 @@ export const MORE_WORK = [
   { label: "Designer walls", file: "designer-wall-orange-stripes.jpg", alt: "Orange and cream striped wall" },
   { label: "Interior painting", file: "interior-teal-living-room.jpg", alt: "Teal living room with a painted feature wall" },
 ];
+
+export const TRUST_POINTS = [
+  "Asian Paints & Dulux experience",
+  "Exact quotation in Excel",
+  "Less dust and mess, with our mechanised process",
+  "Expert colour advice",
+];
+
+// About page copy (docs/content.md About text, split into paragraphs; "ensure" fixed to "ensures", British spelling)
+export const ABOUT = {
+  heading: ["30+ years of ", "paint industry expertise"],
+  hindi: "अपने घर को सजाने का समय आ गया है!",
+  paragraphs: [
+    "With 30+ years of paint industry expertise and collaborations with industry leaders such as Asian Paints and Dulux (AkzoNobel), we simplify your painting journey.",
+    "We expertly manage budget, measurements, and processes using cutting-edge tools, providing precise estimations in Excel format. Our mechanised process ensures swift and hassle-free painting.",
+    "Book your appointment now for a comprehensive solution to all your painting and home improvement needs, and let us be your trusted partners in the world of colours and transformation.",
+  ],
+};
