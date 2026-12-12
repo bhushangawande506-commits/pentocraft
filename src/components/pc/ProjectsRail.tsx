@@ -1,0 +1,57 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { WORK } from "@/lib/home";
+import { ClipReveal, CoatHeading } from "./motion";
+
+/** Sideways project gallery; the band takes a tint from the project in view. */
+export default function ProjectsRail() {
+  const section = useRef<HTMLElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  const step = () => rail.current!.querySelector(".card")!.getBoundingClientRect().width + 20;
+  const go = (dir: 1 | -1) => rail.current!.scrollBy({ left: dir * step(), behavior: "smooth" });
+  const setTint = (c: string) => section.current!.style.setProperty("--wk", c);
+
+  const onScroll = () => {
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const cards = [...rail.current!.querySelectorAll<HTMLElement>(".card")];
+      const x = rail.current!.getBoundingClientRect().left;
+      const off = (c: HTMLElement) => Math.abs(c.getBoundingClientRect().left - x - 20);
+      const best = cards.reduce((a, b) => (off(b) < off(a) ? b : a));
+      setTint(best.dataset.bg!);
+    });
+  };
+
+  return (
+    <section className="wk" id="work" ref={section}>
+      <div className="pc-wrap hd">
+        <CoatHeading primer="rgba(255,255,255,.55)">Recent work across Pune</CoatHeading>
+        <div className="arr">
+          <button type="button" aria-label="Previous project" onClick={() => go(-1)}>←</button>
+          <button type="button" aria-label="Next project" onClick={() => go(1)}>→</button>
+        </div>
+      </div>
+      <div
+        className="rail"
+        ref={rail}
+        onScroll={onScroll}
+        onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } }}
+      >
+        {WORK.map((w) => (
+          <Link key={w.src} className="card" href="/projects" style={{ "--c": w.colour } as React.CSSProperties} data-bg={w.tint} onPointerEnter={() => setTint(w.tint)}>
+            <ClipReveal className="ph">
+              <Image src={w.src} alt={w.alt} fill sizes="(max-width: 778px) 280px, (max-width: 1444px) 36vw, 520px" />
+            </ClipReveal>
+            <b>{w.title}</b>
+            <span>{w.area}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}

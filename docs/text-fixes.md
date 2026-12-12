@@ -46,3 +46,51 @@ Nothing below contains a number, price, review or claim that is not in `content.
 - **404 page:** "404", "Page not found", "Back to home".
 - **Gallery:** filter labels (All / Interior / Exterior / Designer wall / Ceiling) and the category on each card. Only three photos have a title and area, taken from the old site. Colour hex codes are sampled from the photos.
 - **Hidden text:** image alt text, ARIA labels, the skip link and every page's meta description (built only from facts in `content.md`).
+
+## Home page: wording from the approved prototype
+
+The new Home page uses the wording of `docs/paintocraft-prototype`. These lines are not
+(or not word for word) in `docs/content.md`. Please check them with the client.
+
+| Where | Line on the site |
+|---|---|
+| Nav | Work / Process / Book a visit |
+| Hero | House painting & home improvement, Pune |
+| Hero | The home of your dreams, painted right. |
+| Hero | We manage your budget, measurements and process with precise tools, so your painting is swift, clean and hassle-free. |
+| Hero | Book a free site visit / Chat on WhatsApp |
+| Hero | years in the paint industry |
+| Hero | On the wall / Paint the next wall |
+| Hero swatch | Keshavnagar Blue: From a designer wall in Keshavnagar |
+| Hero swatch | Koregaon Walnut: From a wood-effect ceiling in Koregaon Park |
+| Hero swatch | Living Teal: From a living room we painted |
+| Hero swatch | Stripe Coral: From a striped feature wall |
+| Hero swatch | Kharadi Slate: From a geometric wall in Kharadi |
+| Marquee, services | False ceiling & POP (content.md: "POP False ceiling") |
+| About band | Excel: exact estimate before we start |
+| About band | Less dust: mechanised, hassle-free process |
+| Projects | Recent work across Pune |
+| Projects | Geometric colour wall (Designer walls) / Living room (Interior painting) / Bedroom (Interior painting) / House exterior (Exterior painting) |
+| Before/after | See the difference a coat makes. |
+| Before/after | Your vision, our expertise. Drag across the wall to compare it before and after. |
+| Before/after | Before / After |
+| Before/after | The before image is a digital mock-up of the same wall. (prototype note, shortened) |
+| Services | What we do |
+| Services | Smooth, flawless finishes with premium materials, from one accent wall to a complete makeover. |
+| Services | Durable, weather-resistant paints that protect your home and enhance curb appeal. |
+| Services | Textures, patterns and finishes that create unique, personalised walls. |
+| Services | Protection against leaks, cracks and dampness for roofs and exterior walls. |
+| Services | POP false ceilings, stencil artwork and wood polish, all covered. |
+| Process | Transformative painting, step by step |
+| Process | A methodical process that starts with a consultation and ends with a quality check, for lasting durability and a better-looking home. |
+| Process 1 | We visit and examine every surface before we begin. |
+| Process 2 | Careful preparation to fix every flaw. |
+| Process 3 | A high-quality primer for perfect adhesion and a level surface. |
+| Process 4 | Your palette, selected with our colour consultant. |
+| Process 5 | Meticulous painting with less dust and a smooth operation. |
+| Process 6 | A thorough assessment before we hand your home back. |
+| Call to action | Your vision, our expertise. Let's paint your world together. (punctuation differs) |
+| Call to action | WhatsApp us / WhatsApp +91 91589 00012 · Serving homes across Pune |
+
+Not carried over from the prototype: its footer text "Prototype for review" (replaced by the
+site's existing copyright line).

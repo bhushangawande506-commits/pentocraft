@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import colours from "@/lib/colours.json";
 import dims from "@/lib/photo-dims.json";
+import { tint } from "@/lib/colours";
 import { PROJECTS, PROJECT_TYPES, type Project, type ProjectType } from "@/lib/projects";
 import { Reveal } from "./Motion";
 import { IconArrow, IconClose } from "./Icons";
@@ -42,6 +43,9 @@ export default function Gallery() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, step]);
 
+  const setPageTint = (c: string | null) =>
+    document.documentElement.style.setProperty("--page-bg", c ? tint(c) : "#faf8f4");
+
   return (
     <>
       <div role="group" aria-label="Filter projects by type" className="flex flex-wrap gap-2">
@@ -68,6 +72,10 @@ export default function Gallery() {
                   type="button"
                   className="group block w-full text-left"
                   onClick={(e) => { lastFocus.current = e.currentTarget; setOpen(i); }}
+                  onMouseEnter={() => setPageTint(c)}
+                  onMouseLeave={() => setPageTint(null)}
+                  onFocus={() => setPageTint(c)}
+                  onBlur={() => setPageTint(null)}
                 >
                   <span className="relative block aspect-[4/3] overflow-hidden rounded-[2px] bg-line">
                     <Image src={`/images/${p.file}`} alt={p.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />

@@ -5,9 +5,9 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import HideOnHome from "@/components/pc/HideOnHome";
+import SmoothScroll from "@/components/pc/SmoothScroll";
 import { SITE } from "@/lib/site";
-import Effects from "@/components/motion/Effects";
-import SmoothScroll from "@/components/motion/SmoothScroll";
 
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", weight: ["400", "500", "600"], display: "swap" });
 const instrument = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument", weight: "400", style: ["normal", "italic"], display: "swap" });
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "House painting, designer walls, waterproofing and false ceilings in Pune. 30+ years in the paint industry, exact Excel quotations and a free site visit.",
   openGraph: { siteName: "Paintocraft", locale: "en_IN", type: "website" },
 };
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#faf8f4" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -44,12 +44,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2">
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <WhatsAppFloat />
         <SmoothScroll />
-        <Effects />
+        <HideOnHome><Header /></HideOnHome>
+        <main id="main">{children}</main>
+        <HideOnHome><Footer /></HideOnHome>
+        <WhatsAppFloat />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
