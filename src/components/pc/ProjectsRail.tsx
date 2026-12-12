@@ -56,7 +56,7 @@ export default function ProjectsRail() {
             </ClipReveal>
             <b>{w.title}</b>
             <span>{w.area}</span>
-            {w.hex && <small>{w.label}<code>{w.hex}</code></small>}
+            {w.label && <small>{w.label}</small>}
           </Link>
         ))}
       </div>

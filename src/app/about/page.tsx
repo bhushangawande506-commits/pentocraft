@@ -83,7 +83,7 @@ export default function AboutPage() {
               <li key={s.title} className="border-t border-paper/40 pt-5">
                 <Reveal delay={(i % 3) * 80}>
                   <p className="step-num ty-num">{num(i)}</p>
-                  <h3 className="ty-h3 mt-4 text-white xl:!text-[19px]">{s.title}</h3>
+                  <h3 className="ty-h3 mt-4 text-white">{s.title}</h3>
                   <p className="ty-body mt-2">{s.text}</p>
                 </Reveal>
               </li>

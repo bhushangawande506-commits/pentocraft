@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+// Set to true once there are real client reviews to show.
+const SHOW_REVIEWS = false;
+
 export default function Home() {
   return (
     <div className="pc">
@@ -34,19 +37,6 @@ export default function Home() {
       <Marquee items={MARQUEE} label="Interior painting, Exterior painting, Designer walls, Waterproofing, False ceiling & POP" />
 
       <Band tone="teal">
-        <section className="pc-wrap st" aria-labelledby="about">
-          <h2 id="about">
-            <span>For more than 30 years we&apos;ve worked in paint,</span>{" "}
-            <span>alongside industry leaders like Asian Paints and Dulux (AkzoNobel).</span>{" "}
-            <span>That experience lets us make painting simple for you.</span>{" "}
-            <span>We take care of the budget, the measurements and the process, so you can enjoy the&nbsp;transformation.</span>
-          </h2>
-          <div className="figs">
-            <div><CountUp value={30} /><span>years in paint</span></div>
-            <div><b>Excel</b><span>an exact estimate before we start</span></div>
-            <div><b>Less dust</b><span>a mechanised, hassle-free process</span></div>
-          </div>
-        </section>
         <section className="pc-wrap ab" aria-labelledby="about-h">
           <ClipReveal className="ph">
             <Image src="/images/exterior-painter-on-site.jpg" alt="A Paintocraft painter at work on a house exterior" fill sizes="(min-width: 820px) 540px, 90vw" />
@@ -55,7 +45,12 @@ export default function Home() {
             <p className="eyebrow">About Paintocraft</p>
             <CoatHeading id="about-h" primer="#3E7078">30+ years of paint industry expertise</CoatHeading>
             <p lang="hi">{ABOUT.hindi}</p>
-            <p className="body">With collaborations with industry leaders such as Asian Paints and Dulux (AkzoNobel), we simplify your painting journey. We manage budget, measurements and process with modern tools and give you a precise estimate in Excel. Our mechanised process keeps painting swift and hassle-free.</p>
+            <p className="body">For more than 30 years we&apos;ve worked in paint, alongside industry leaders like Asian Paints and Dulux (AkzoNobel). That experience lets us make painting simple for you. We take care of the budget, the measurements and the process, so you can enjoy the transformation.</p>
+            <div className="figs">
+              <div><CountUp value={30} /><span>years in paint</span></div>
+              <div><b>Excel</b><span>an exact estimate before we start</span></div>
+              <div><b>Less dust</b><span>a mechanised, hassle-free process</span></div>
+            </div>
             <Button href="/about">Read our story</Button>
           </div>
         </section>
@@ -98,7 +93,7 @@ export default function Home() {
         <ProcessSection />
       </Band>
 
-      <Reviews />
+      {SHOW_REVIEWS && <Reviews />}
 
       <Band tone="stone">
         <Booking />

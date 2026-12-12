@@ -22,7 +22,7 @@ export default function SiteFooter() {
         </ul>
       </div>
       <div className="pc-wrap">
-        <span style={{ fontFamily: "var(--serif)", fontSize: 24 }}>Paintocraft</span>
+        <span style={{ fontFamily: "var(--serif)", fontSize: "var(--ty-h3-size)" }}>Paintocraft</span>
         <nav aria-label="Pages">
           <span className="head">Explore</span>
           {PAGES.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}

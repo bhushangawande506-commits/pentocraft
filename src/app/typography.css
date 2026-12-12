@@ -12,15 +12,18 @@
   --ty-eyebrow: #A8492F;
   --ty-num: #A8492F;
 
-  --ty-display-size: clamp(48px, calc(25.46px + 6.01vw), 112px);
-  --ty-h2-size: clamp(36px, calc(26.14px + 2.63vw), 64px);
-  --ty-h3-size: clamp(19px, calc(17.94px + 0.28vw), 22px);
-  --ty-lead-size: clamp(18px, calc(17.30px + 0.19vw), 20px);
-  --ty-body-size: clamp(16px, calc(15.65px + 0.094vw), 17px);
+  /* The whole site uses these seven sizes and no others. */
+  --ty-display-size: clamp(48px, 7vw, 104px);
+  --ty-h2-size: clamp(36px, 4.4vw, 60px);
+  --ty-service-size: clamp(28px, 2.6vw, 36px);
+  --ty-h3-size: clamp(19px, 1.6vw, 22px);
+  --ty-lead-size: clamp(18px, 1.4vw, 20px);
+  --ty-body-size: 17px;
   --ty-small-size: 14px;
-  --ty-eyebrow-size: clamp(13px, calc(12.65px + 0.094vw), 14px);
-  --ty-btn-size: 16px;
-  --ty-num-size: clamp(40px, calc(31.55px + 2.25vw), 64px);
+  /* Aliases */
+  --ty-eyebrow-size: var(--ty-small-size);
+  --ty-btn-size: var(--ty-body-size);
+  --ty-num-size: var(--ty-h2-size);
 
   --ty-gap-eyebrow-h2: 14px;
   --ty-gap-h2-lead: 20px;
@@ -52,16 +55,6 @@
   --ty-small: #5A5A5A;
   --ty-eyebrow: #A8492F;
   --ty-num: #A8492F;
-}
-
-/* Pastel project tints need slightly deeper terracotta to keep >= 4.5:1 contrast */
-.pc .wk {
-  --ty-eyebrow: #8E3B24;
-}
-
-/* Dynamic hero wall colours (including blue/coral) need pure white for >= 4.5:1 contrast */
-.pc .hero.lit {
-  --ty-eyebrow: #FFFFFF;
 }
 
 @media (prefers-color-scheme: dark) {

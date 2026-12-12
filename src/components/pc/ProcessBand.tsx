@@ -22,10 +22,12 @@ export default function ProcessSection() {
 
   return (
     <section className="pc-wrap pr" id="process">
-      {/* The wrapper keeps the sticky photo inside its own grid row. */}
-      <div>
+      <div className="media">
         <ClipReveal className="pic">
           <Image ref={photo} src="/images/home/scaffold.webp" alt="A painter on a scaffold finishing a ceiling" width={933} height={1400} sizes="(max-width: 820px) 90vw, 560px" />
+        </ClipReveal>
+        <ClipReveal className="wide">
+          <Image src="/images/stock/hero-couple-colour-fan.webp" alt="A couple comparing paint colour fans against a wall" fill sizes="(min-width: 1240px) 540px, 90vw" />
         </ClipReveal>
       </div>
       <div>
@@ -42,9 +44,6 @@ export default function ProcessSection() {
           ))}
         </div>
       </div>
-      <ClipReveal className="wide">
-        <Image src="/images/stock/hero-couple-colour-fan.webp" alt="A couple comparing paint colour fans against a wall" fill sizes="(min-width: 1240px) 1120px, 90vw" />
-      </ClipReveal>
     </section>
   );
 }

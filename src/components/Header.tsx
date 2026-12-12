@@ -21,7 +21,7 @@ export default function Header() {
       <div className="wrap flex h-[68px] items-center justify-between">
         <Link href="/" aria-label="Paintocraft home" className="flex items-center gap-3">
           <Image src="/images/logo.png" alt="" width={51} height={40} priority className="h-10 w-auto brightness-0" />
-          <span className="font-serif text-[28px] leading-none tracking-tight">Paintocraft</span>
+          <span className="font-serif text-[length:var(--ty-service-size)] leading-none tracking-tight">Paintocraft</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
           {LINKS.map((n) => (

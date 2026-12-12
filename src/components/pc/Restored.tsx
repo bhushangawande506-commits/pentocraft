@@ -37,7 +37,6 @@ export function InteriorDesigns() {
             <div className="meta">
               <i style={{ background: colourOf(p.file) }} aria-hidden="true" />
               <span>{p.label}</span>
-              <code>{colourOf(p.file)}</code>
             </div>
           </li>
         ))}

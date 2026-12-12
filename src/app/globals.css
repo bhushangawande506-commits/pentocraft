@@ -16,6 +16,13 @@
   --color-label: #5a5a5a;
   --color-line: #d9d4cb;
   --color-dark-muted: #e8e4dc;
+  --text-xs: var(--ty-small-size);
+  --text-sm: var(--ty-small-size);
+  --text-base: var(--ty-body-size);
+  --text-lg: var(--ty-lead-size);
+  --text-xl: var(--ty-lead-size);
+  --text-5xl: var(--ty-service-size);
+  --text-6xl: var(--ty-service-size);
   --font-sans: var(--font-inter-tight), system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
 }
