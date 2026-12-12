@@ -19,16 +19,6 @@ function useClassOnView<T extends Element>(cls: string, threshold: number) {
   return ref;
 }
 
-/** Section heading with the "two-coat" primer reveal. `primer` is the colour of the passing coat. */
-export function CoatHeading({ children, primer, id, className = "" }: { children: React.ReactNode; primer?: string; id?: string; className?: string }) {
-  const ref = useClassOnView<HTMLHeadingElement>("go", 0.6);
-  return (
-    <h2 ref={ref} id={id} className={`coat ty-h2 ${className}`.trim()} style={primer ? ({ "--primer": primer } as React.CSSProperties) : undefined}>
-      {children}
-    </h2>
-  );
-}
-
 /** Image clip reveal. */
 export function ClipReveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useClassOnView<HTMLDivElement>("in", 0.15);

@@ -3,7 +3,7 @@ import BookingForm from "@/components/BookingForm";
 import { IconBrush, IconCalc, IconPalette, IconPhone, IconWhatsApp, IconWind } from "@/components/Icons";
 import { colourOf } from "@/lib/colours";
 import { MORE_WORK, SITE, TRUST_POINTS, waLink } from "@/lib/site";
-import { ClipReveal, CoatHeading } from "./motion";
+import { ClipReveal } from "./motion";
 
 /* Content carried over from the previous Home page, in the prototype's style. */
 
@@ -26,7 +26,7 @@ export function InteriorDesigns() {
   return (
     <section className="pc-wrap gal" aria-labelledby="more-h">
       <p className="eyebrow">Interior painting</p>
-      <CoatHeading id="more-h">Interior designs by Paintocraft</CoatHeading>
+      <h2 id="more-h" className="ty-h2">Interior designs by Paintocraft</h2>
       <p className="lead">A few of the rooms we&apos;ve given a new character.</p>
       <ul>
         {MORE_WORK.map((p) => (
@@ -49,7 +49,7 @@ export function Reviews() {
   return (
     <section className="pc-wrap rvw" id="reviews" aria-labelledby="reviews-h">
       <p className="eyebrow">Client reviews</p>
-      <CoatHeading id="reviews-h">What our clients say</CoatHeading>
+      <h2 id="reviews-h" className="ty-h2">What our clients say</h2>
       <ul>
         {[1, 2, 3].map((n) => (
           <li key={n}>
@@ -67,7 +67,7 @@ export function Booking() {
     <section className="pc-wrap bk" id="book" aria-labelledby="book-h">
       <div>
         <p className="eyebrow">Book a visit</p>
-        <CoatHeading id="book-h" primer="#DCD3C4">Book your <em>free</em> site visit</CoatHeading>
+        <h2 id="book-h" className="ty-h2">Book your <em>free</em> site visit</h2>
         <p className="intro">Tell us a little about your home. We&apos;ll reply on WhatsApp to fix a time, then visit, measure and share an exact estimate.</p>
         <ClipReveal className="ph">
           <Image src="/images/stock/booking-couple-relaxing-at-home.webp" alt="A couple relaxing at home while a wall is being painted" fill sizes="(min-width: 900px) 540px, 90vw" style={{ objectPosition: "50% 60%" }} />

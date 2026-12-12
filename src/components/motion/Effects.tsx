@@ -5,7 +5,6 @@ import { useEffect } from "react";
 /**
  * Scroll-driven motion from the approved prototype, attached through data attributes so the
  * page markup and layout stay as they are:
- *   data-coat       "two-coat" primer pass over a heading
  *   data-clip       image clip reveal
  *   data-count="30" count up to 30+
  *   data-par=".06"  light parallax on a large image
@@ -34,7 +33,6 @@ export default function Effects() {
       observers.push(io);
     };
 
-    once("[data-coat]", 0.6, (el) => { el.dataset.go = ""; });
     once("[data-clip]", 0.15, (el) => { el.dataset.in = ""; });
     once("[data-count]", 0.6, (el) => {
       const n = Number(el.dataset.count), text = el.firstChild!;

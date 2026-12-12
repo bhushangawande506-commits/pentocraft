@@ -75,7 +75,7 @@ export default function AboutPage() {
         <div className="wrap">
           <Reveal>
             <Eyebrow>How we work</Eyebrow>
-            <h2 id="process-h" className="ty-h2 mt-[14px] text-white"><span data-coat>Six careful steps, from first visit to <em>final coat</em></span></h2>
+            <h2 id="process-h" className="ty-h2 mt-[14px] text-white">Six careful steps, from first visit to <em>final coat</em></h2>
             <Lead className="mt-5">A clear, methodical process means fewer surprises and a finish that lasts.</Lead>
           </Reveal>
           <ol data-paintline className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 xl:grid-cols-6">
@@ -97,7 +97,7 @@ export default function AboutPage() {
         <div className="wrap flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <Reveal>
             <Eyebrow>Book a visit</Eyebrow>
-            <h2 id="cta-h" className="ty-h2 mt-[14px]"><span data-coat>Book your <em>free</em> site visit</span></h2>
+            <h2 id="cta-h" className="ty-h2 mt-[14px]">Book your <em>free</em> site visit</h2>
           </Reveal>
           <Reveal className="flex flex-col gap-3 sm:flex-row" delay={120}>
             <Link href="/contact" className="btn btn-primary">Book a free site visit</Link>

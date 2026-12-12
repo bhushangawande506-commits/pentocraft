@@ -52,7 +52,7 @@ export default function ServicesPage() {
               <div className="wrap grid gap-10 md:grid-cols-12 md:gap-14">
                 <Reveal className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
                   <p className="ty-num">{num(i)}</p>
-                  <h2 id={`${s.id}-h`} className="ty-h2 mt-[14px]"><span data-coat>{s.title}</span></h2>
+                  <h2 id={`${s.id}-h`} className="ty-h2 mt-[14px]">{s.title}</h2>
                   {s.paragraphs.map((p) => (
                     <p key={p} className="ty-body mt-5">{p}</p>
                   ))}
@@ -112,7 +112,7 @@ export default function ServicesPage() {
         <div className="wrap grid items-end gap-8 md:grid-cols-12">
           <Reveal className="md:col-span-8">
             <Eyebrow>Book a visit</Eyebrow>
-            <h2 id="cta-h" className="ty-h2 mt-[14px]"><span data-coat>{SERVICES_CLOSING_HEADING}</span></h2>
+            <h2 id="cta-h" className="ty-h2 mt-[14px]">{SERVICES_CLOSING_HEADING}</h2>
             <Lead className="mt-5">{SERVICES_CLOSING_LEAD}</Lead>
           </Reveal>
           <Reveal className="flex flex-col gap-3 sm:flex-row md:col-span-4 md:justify-end" delay={120}>

@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { STEPS } from "@/lib/home";
-import { ClipReveal, CoatHeading, parallax, useScrollFrame } from "./motion";
+import { ClipReveal, parallax, useScrollFrame } from "./motion";
 
 /** Tall scaffold photo beside six steps, with a paint line that fills as you scroll. */
 export default function ProcessSection() {
@@ -29,7 +29,7 @@ export default function ProcessSection() {
       </div>
       <div>
         <p className="eyebrow">How we work</p>
-        <CoatHeading primer="#2C4F73">Six careful steps, from first visit to <em>final coat</em></CoatHeading>
+        <h2 className="ty-h2">Six careful steps, from first visit to <em>final coat</em></h2>
         <p className="lead">A clear, methodical process means fewer surprises and a finish that lasts.</p>
         <div className="sw" ref={wrap}>
           <div className="pl" aria-hidden="true"><i ref={fill} /></div>

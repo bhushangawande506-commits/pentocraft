@@ -81,14 +81,6 @@ html[data-js] .reveal:not(.in) { opacity: 0; transform: translateY(16px); }
 
 /* ---------- Motion from the approved prototype ---------- */
 
-/* "Two-coat" primer pass over section headings */
-[data-coat] { position: relative; display: block; width: fit-content; --primer: #e6ded1; }
-.bg-stone [data-coat] { --primer: #d9cfbd; }
-.on-dark [data-coat] { --primer: #2c4f73; }
-[data-coat]::before { content: ""; position: absolute; inset: -.06em -.12em; background: var(--primer); transform: scaleX(0); transform-origin: left; z-index: 1; pointer-events: none; }
-[data-coat][data-go]::before { animation: coat 1.5s cubic-bezier(.65,0,.35,1) both; }
-@keyframes coat { 0% { transform: scaleX(0); transform-origin: left } 46% { transform: scaleX(1); transform-origin: left } 54% { transform: scaleX(1); transform-origin: right } 100% { transform: scaleX(0); transform-origin: right } }
-
 /* Paint line on the "How we work" steps: each step's top rule fills with paint in turn */
 [data-paintline] > li { position: relative; --f: 0; }
 [data-paintline] > li::before { content: ""; position: absolute; left: 0; top: -2px; height: 3px; width: calc(var(--f) * 100%); border-radius: 3px; background: var(--color-sun); }

@@ -39,11 +39,6 @@ html[data-js] .pc .rv img { transform: scale(1.18); }
 html[data-js] .pc .rv.in { clip-path: inset(0 0 0 0); }
 html[data-js] .pc .rv.in img { transform: scale(1); }
 
-/* "Two-coat" primer reveal on headings */
-.pc .coat { position: relative; display: inline-block; }
-.pc .coat::before { content: ""; position: absolute; inset: -.06em -.12em; background: var(--primer, #E6DED1); transform: scaleX(0); transform-origin: left; z-index: 1; pointer-events: none; }
-.pc .coat.go::before { animation: pc-coat 1.5s cubic-bezier(.65,0,.35,1) both; }
-@keyframes pc-coat { 0% { transform: scaleX(0); transform-origin: left } 46% { transform: scaleX(1); transform-origin: left } 54% { transform: scaleX(1); transform-origin: right } 100% { transform: scaleX(0); transform-origin: right } }
 .pc [data-par] { will-change: transform; }
 
 /* ---------- Hero: painted wall ---------- */

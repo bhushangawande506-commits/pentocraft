@@ -7,7 +7,7 @@ import CtaBand from "@/components/pc/CtaBand";
 import Marquee from "@/components/pc/Marquee";
 import Button from "@/components/pc/Button";
 import { Booking, InteriorDesigns, Reviews, TrustStrip } from "@/components/pc/Restored";
-import { ClipReveal, CoatHeading, CountUp } from "@/components/pc/motion";
+import { ClipReveal, CountUp } from "@/components/pc/motion";
 import PaintedHero from "@/components/pc/PaintedHero";
 import ProcessSection from "@/components/pc/ProcessBand";
 import ProjectsRail from "@/components/pc/ProjectsRail";
@@ -43,7 +43,7 @@ export default function Home() {
           </ClipReveal>
           <div>
             <p className="eyebrow">About Paintocraft</p>
-            <CoatHeading id="about-h" primer="#3E7078">30+ years of paint industry expertise</CoatHeading>
+            <h2 id="about-h" className="ty-h2">30+ years of paint industry expertise</h2>
             <p lang="hi">{ABOUT.hindi}</p>
             <p className="body">For more than 30 years we&apos;ve worked in paint, alongside industry leaders like Asian Paints and Dulux (AkzoNobel). That experience lets us make painting simple for you. We take care of the budget, the measurements and the process, so you can enjoy the transformation.</p>
             <div className="figs">
@@ -64,7 +64,7 @@ export default function Home() {
         <section className="pc-wrap ba" aria-label="Before and after">
           <div>
             <p className="eyebrow">The difference</p>
-            <CoatHeading primer="#DCD3C4">See what one <em>fresh coat</em> can do</CoatHeading>
+            <h2 className="ty-h2">See what one <em>fresh coat</em> can do</h2>
             <p className="lead">Drag across the wall to compare before and after.</p>
           </div>
           <div>
@@ -78,7 +78,7 @@ export default function Home() {
         <div className="intro">
           <div>
             <p className="eyebrow">What we do</p>
-            <CoatHeading>Every surface, <em>one</em> trusted team</CoatHeading>
+            <h2 className="ty-h2">Every surface, <em>one</em> trusted team</h2>
             <p className="lead">From interiors and exteriors to designer finishes, we handle every part of your painting project, start to finish.</p>
             <Link href="/services" className="more">See all services <IconArrow className="h-4 w-4" /></Link>
           </div>

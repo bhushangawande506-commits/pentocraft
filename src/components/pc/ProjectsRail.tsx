@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { WORK } from "@/lib/home";
 import { IconArrow } from "@/components/Icons";
-import { ClipReveal, CoatHeading } from "./motion";
+import { ClipReveal } from "./motion";
 
 /** Sideways project gallery; the band takes a tint from the project in view. */
 export default function ProjectsRail() {
@@ -33,7 +33,7 @@ export default function ProjectsRail() {
       <div className="pc-wrap hd">
         <div>
           <p className="eyebrow">Recent work</p>
-          <CoatHeading primer="rgba(255,255,255,.55)">Homes we&apos;ve <em>transformed</em> across Pune</CoatHeading>
+          <h2 className="ty-h2">Homes we&apos;ve <em>transformed</em> across Pune</h2>
         </div>
         <div className="side">
           <Link href="/projects" className="more">See all projects <IconArrow className="h-4 w-4" /></Link>
