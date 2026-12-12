@@ -40,13 +40,13 @@ export default function ServicesPage() {
               id={s.id}
               aria-labelledby={`${s.id}-h`}
               data-tint={tint(c)}
-              className="chapter border-t border-line py-14 md:py-24"
+              className={`chapter border-t border-line py-14 md:py-24 ${i % 2 === 0 ? "bg-stone" : ""}`}
               style={{ ["--tint" as string]: tint(c) }}
             >
               <div className="wrap grid gap-10 md:grid-cols-12 md:gap-14">
                 <Reveal className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
-                  <p className="font-serif text-2xl text-label">{num(i)}</p>
-                  <h2 id={`${s.id}-h`} className="h-lg mt-3">{s.title}</h2>
+                  <p className="font-serif text-2xl text-terracotta">{num(i)}</p>
+                  <h2 id={`${s.id}-h`} className="h-lg mt-3"><span data-coat>{s.title}</span></h2>
                   {s.paragraphs.map((p) => (
                     <p key={p} className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{p}</p>
                   ))}
@@ -71,7 +71,7 @@ export default function ServicesPage() {
                     </div>
                   )}
                   {secondary && (
-                    <div className="relative mt-8 aspect-[16/9] max-w-xl overflow-hidden rounded-[2px] bg-line">
+                    <div data-clip className="relative mt-8 aspect-[16/9] max-w-xl overflow-hidden rounded-[2px] bg-line">
                       <Image src={`/images/${secondary.file}`} alt={secondary.alt} fill sizes="(min-width: 768px) 580px, 100vw" className="object-cover" />
                     </div>
                   )}
@@ -79,11 +79,11 @@ export default function ServicesPage() {
                 <Reveal className={`md:col-span-5 ${flip ? "md:order-1" : ""}`} delay={140}>
                   <div className="md:sticky md:top-28">
                     {small ? (
-                      <div className="flex aspect-[4/3] items-center justify-center rounded-[2px] bg-white/60">
+                      <div className="flex aspect-[4/3] items-center justify-center rounded-[2px] bg-white">
                         <Image src={`/images/${s.file}`} alt={s.alt} width={small} height={small} className="h-auto" style={{ width: small, maxWidth: "100%" }} />
                       </div>
                     ) : (
-                      <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-line">
+                      <div data-clip className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-line">
                         <Image src={`/images/${s.file}`} alt={s.alt} fill sizes="(min-width: 768px) 440px, 100vw" className="object-cover" />
                       </div>
                     )}
@@ -102,15 +102,15 @@ export default function ServicesPage() {
         })}
       </ChapterTints>
 
-      <section className="on-dark section bg-ink text-paper" aria-labelledby="cta-h">
+      <section className="section border-t border-line" aria-labelledby="cta-h">
         <div className="wrap grid items-end gap-8 md:grid-cols-12">
           <Reveal className="md:col-span-8">
             <p className="label">Book a visit</p>
-            <h2 id="cta-h" className="h-lg mt-4">Book your <em>free site visit</em></h2>
-            <p className="mt-5 max-w-2xl leading-relaxed text-dark-muted">{SERVICES_CONTACT}</p>
+            <h2 id="cta-h" className="h-lg mt-4"><span data-coat>Book your <em>free site visit</em></span></h2>
+            <p className="mt-5 max-w-2xl leading-relaxed text-muted">{SERVICES_CONTACT}</p>
           </Reveal>
           <Reveal className="flex flex-col gap-3 sm:flex-row md:col-span-4 md:justify-end" delay={120}>
-            <Link href="/contact" className="btn bg-paper text-ink hover:bg-white">Book a free site visit</Link>
+            <Link href="/contact" className="btn btn-primary">Book a free site visit</Link>
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               <IconWhatsApp className="h-5 w-5" /> Chat on WhatsApp
             </a>

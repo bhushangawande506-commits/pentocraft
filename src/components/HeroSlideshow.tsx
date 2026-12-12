@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import HeroReveal from "./motion/HeroReveal";
 
 export type Slide = { src: string; alt: string; position?: string; caption?: { title: string; area: string } };
 
@@ -20,6 +21,7 @@ export default function HeroSlideshow({ slides, frameClass }: { slides: Slide[];
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [revealed, setRevealed] = useState(false); // the opening paint reveal has finished
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -43,7 +45,7 @@ export default function HeroSlideshow({ slides, frameClass }: { slides: Slide[];
   }, []);
 
   const firstRun = useRef(true);
-  const playing = ready && !reduced && !hovered && !focused && !hidden && slides.length > 1;
+  const playing = ready && revealed && !reduced && !hovered && !focused && !hidden && slides.length > 1;
   useEffect(() => {
     if (!playing) return;
     // The first slide has already been on screen for LOAD_DELAY, so it only waits the remainder.
@@ -89,6 +91,8 @@ export default function HeroSlideshow({ slides, frameClass }: { slides: Slide[];
           </div>
         );
       })}
+
+      <HeroReveal onDone={() => setRevealed(true)} />
 
       {!reduced && slides.length > 1 && (
         <>

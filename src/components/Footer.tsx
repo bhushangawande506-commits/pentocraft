@@ -6,7 +6,7 @@ export default function Footer() {
   const data = colours as Record<string, string>;
   const chips = [...FEATURED, ...MORE_WORK].map((p) => data[p.file]);
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line bg-stone">
       <div className="wrap py-14 md:py-16">
         <ul className="flex flex-wrap gap-2" aria-label="Colours from our work">
           {chips.map((c, i) => (
