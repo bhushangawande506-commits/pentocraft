@@ -15,6 +15,12 @@ const photos = {
   "project-geometric-colour-wall.jpg": [0.05, 0.05, 0.9, 0.85],
   "designer-wall-orange-stripes.jpg": [0.05, 0.1, 0.7, 0.6, "vivid"],
   "interior-teal-living-room.jpg": [0.78, 0.2, 0.2, 0.35],
+  // Services page
+  "interior-green-bedroom.jpg": [0.35, 0.3, 0.6, 0.2],
+  "exterior-painter-on-site.jpg": [0.05, 0.1, 0.35, 0.3],
+  "designer-wall-spiral-texture.jpg": [0.05, 0.05, 0.5, 0.6],
+  "service-waterproofing-terrace.jpg": [0.0, 0.75, 1, 0.25],
+  "ceiling-led-layered-fan.jpg": [0.0, 0.0, 0.3, 0.5],
 };
 
 const hex = (r, g, b) => "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();

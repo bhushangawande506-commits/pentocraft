@@ -1,9 +1,10 @@
 import Link from "next/link";
 import colours from "@/lib/colours.json";
-import { NAV, SITE } from "@/lib/site";
+import { FEATURED, MORE_WORK, NAV, SITE } from "@/lib/site";
 
 export default function Footer() {
-  const chips = Object.values(colours as Record<string, string>);
+  const data = colours as Record<string, string>;
+  const chips = [...FEATURED, ...MORE_WORK].map((p) => data[p.file]);
   return (
     <footer className="border-t border-line">
       <div className="wrap py-14 md:py-16">
