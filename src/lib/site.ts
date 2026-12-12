@@ -43,17 +43,17 @@ export const SERVICES = [
   },
   {
     title: "False ceiling & POP",
-    text: "Layered POP and wood-effect false ceilings with lighting details that give a room a finished, designed look.",
+    text: "POP false ceilings, including wood-effect designs. We also handle stencil artwork and wood polish, so your walls, ceiling and woodwork come together in one job.",
   },
 ];
 
 export const PROCESS = [
-  { title: "Consultation", text: "We visit your home, listen to what you want and look at the surfaces." },
-  { title: "Exact estimate", text: "We measure the job and send a precise quotation in Excel format." },
-  { title: "Surface prep", text: "Walls are cleaned, repaired and levelled with our mechanized process, with less dust and mess." },
-  { title: "Primer", text: "The right primer goes on first, so the paint bonds well and lasts." },
-  { title: "Colour & paint", text: "We help you choose colours, then apply your chosen paint with care." },
-  { title: "Quality check", text: "We inspect every wall together with you before we call the job done." },
+  { title: "Consultation & surface check", text: "We visit your home, listen to what you want and check the condition of your walls." },
+  { title: "Sanding & putty", text: "We sand the surfaces and fill uneven spots with putty. Our mechanized process keeps dust and mess low." },
+  { title: "Primer", text: "The right primer goes on first, so the paint goes on evenly." },
+  { title: "Colour consultation", text: "Expert colour guidance from someone with 30+ years in the paint industry." },
+  { title: "Painting", text: "We apply your chosen colours and finishes with care, from plain walls to designer finishes." },
+  { title: "Quality check", text: "We check every wall for a clean, even finish before we call the job done." },
 ];
 
 export const FEATURED = [

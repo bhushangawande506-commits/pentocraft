@@ -48,3 +48,29 @@ Pages on the current site: Home, Services, Projects, Blog (the blog page has no 
 ### Exterior painting
 - Heading: Transformative Painting Experience with Paintocraft
 - Text: Paintocraft offers a methodical exterior painting process that starts with a comprehensive consultation and surface examination. In order
+ [pasted text was cut off here; the original continues: "...guarantees the improved durability and appearance of the home."]
+- Process steps: Consultation & surface check → Sanding & putty → Primer → Colour consultation → Painting → Quality check
+### Interior painting
+- Heading: Hassle free painting!
+- Subheading: Paint your home the way you imagine
+- Points:
+  - Expert color consultancy and guidance from a person having 30+ years of experience in the painting industry
+  - Get exact quotation and estimate before painting
+  - Hassle free painting, less dust and smooth operation
+  - Designer walls, POP False ceiling, stencil artwork, wood polish, we have it all covered
+- Quote: "Isn't it time to bid farewell to one-size-fits-all painting solutions and embrace a service that caters exclusively to your aesthetic preference"
+
+## BLOG page
+- Empty. No posts. Drop it.
+
+## Gaps & issues to fix in the redesign
+1. The "See More" projects link goes to the wrong domain (paintocraft.com).
+2. The testimonials section is empty.
+3. The Repainting card used a template placeholder image.
+4. The Exterior and Waterproofing descriptions are cut off mid-sentence.
+5. False Ceiling is in the footer, but there's no section for it. Its only source text is "POP False ceiling" and "wood polish" in the interior points above.
+6. The blog is empty.
+7. No Contact page, no phone in the header, no address or map.
+8. The "About Us" link just goes to the home page.
+9. Services copy uses "their" instead of "we/our".
+10. The SEO description and og:image are empty.
