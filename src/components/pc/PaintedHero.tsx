@@ -218,7 +218,7 @@ export default function PaintedHero() {
         </Link>
         <nav aria-label="Main">
           {LINKS.map((n) => <Link key={n.href} className="lk" href={n.href}>{n.label}</Link>)}
-          <Link className="pc-btn" href="/contact"><span>Book a visit</span></Link>
+          <Link className="pc-btn" href="/contact"><span>Book a free visit</span></Link>
           <button type="button" className="menu-btn" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="hero-menu" onClick={() => setMenu(!menu)}>
             {menu ? <IconClose /> : <IconMenu />}
           </button>
@@ -227,14 +227,14 @@ export default function PaintedHero() {
       {menu && (
         <nav id="hero-menu" className="menu" aria-label="Mobile">
           {LINKS.map((n) => <Link key={n.href} className="m" href={n.href} onClick={() => setMenu(false)}>{n.label}</Link>)}
-          <Link className="pc-btn solid" href="/contact" onClick={() => setMenu(false)}>Book a visit</Link>
+          <Link className="pc-btn solid" href="/contact" onClick={() => setMenu(false)}>Book a free visit</Link>
         </nav>
       )}
       <div className="hb">
         <div className="l">
-          <span className="kicker">House painting &amp; home improvement · Pune</span>
-          <h1>The home of your dreams, <i>painted right.</i></h1>
-          <p>We manage your budget, measurements and process with precise tools, so your painting is swift, clean and hassle-free.</p>
+          <span className="kicker">House painting and home improvement in Pune</span>
+          <h1>The home you&apos;ve&nbsp;imagined, <em>painted&nbsp;right.</em></h1>
+          <p>We plan your budget, measure every wall and share an exact estimate before we begin. Then we paint quickly, cleanly and without the fuss.</p>
           <div className="row">
             <Button href="/contact" solid>Book a free site visit</Button>
             <Button href={waLink()}>Chat on WhatsApp</Button>

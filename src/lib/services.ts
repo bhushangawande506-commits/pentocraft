@@ -1,29 +1,31 @@
-// Expanded service copy for the Services page. All text comes from docs/content.md,
-// with "their / Paintocraft" rewritten as "our / we". Cut-off sentences are left out, not completed.
 export const SERVICES_INTRO =
-  "Elevate your space with our comprehensive range of services! From transforming your interiors and exteriors to adding creative flair with designer wall finishes, we've got all your house painting needs covered. Plus, our end-to-end services ensure a seamless and hassle-free experience. Your vision, our expertise – let's paint your world together!";
+  "From interiors and exteriors to designer finishes, we handle every part of your painting project, start to finish.";
 
-export const SERVICES_CONTACT =
-  "With 30+ years of experience in paint, including partnerships with industry leaders, we expertly manage budgets, measurements, and processes using advanced tools. Contact us for seamless home improvement...";
+export const SERVICES_CLOSING_HEADING = "Not sure where to start?";
+
+export const SERVICES_CLOSING_LEAD =
+  "With 30+ years in paint and experience alongside industry leaders, we'll plan your budget, measure precisely and guide you through every step.";
+
+export const CONTACT_NOTE =
+  "30+ years in paint, experience with industry leaders, and precise tools for budgets and measurements. Tell us what you need and we'll make home improvement simple.";
 
 export const SERVICE_DETAILS = [
   {
     id: "interior-painting",
     title: "Interior painting",
     paragraphs: [
-      "Experience expert interior painting services designed to transform and refresh your living spaces with precision and care. With a focus on quality and attention to detail, our skilled painters use premium materials to deliver smooth, flawless finishes that enhance the beauty of any room. Whether you're looking to create a vibrant accent wall or a complete makeover, we ensure professional results that bring your vision to life.",
+      "Rooms that feel fresh, calm and finished. Our skilled painters use premium materials for smooth, flawless walls, whether you want one vibrant accent wall or a complete makeover.",
     ],
     extra: {
-      heading: "Hassle-free painting!",
-      subheading: "Paint your home the way you imagine",
+      heading: "Painting without the hassle",
+      subheading: "Your home, exactly as you imagined it",
       points: [
-        "Expert colour consultancy and guidance from a person having 30+ years of experience in the painting industry",
-        "Get an exact quotation and estimate before painting",
-        "Hassle-free painting, less dust and smooth operation",
-        "Designer walls, POP false ceiling, stencil artwork, wood polish, we have it all covered",
+        "Colour guidance from an expert with 30+ years in the paint industry",
+        "An exact quotation and estimate before any work begins",
+        "A smooth, low-dust process that keeps your home liveable",
+        "Designer walls, POP false ceilings, stencil art and wood polish, all in one place",
       ],
-      quote:
-        "Isn't it time to bid farewell to one-size-fits-all painting solutions and embrace a service that caters exclusively to your aesthetic preference?",
+      quote: "Why settle for one-size-fits-all painting? Choose a service shaped entirely around your taste.",
     },
     file: "interior-green-bedroom.jpg",
     alt: "Bedroom with a deep green painted wall",
@@ -32,11 +34,11 @@ export const SERVICE_DETAILS = [
     id: "exterior-painting",
     title: "Exterior painting",
     paragraphs: [
-      "We provide top-notch exterior painting services that protect and elevate the appearance of your home or building. Using durable, weather-resistant paints, our experienced team ensures long-lasting finishes that can withstand the elements while enhancing curb appeal.",
+      "Paint that looks good and holds up. We use durable, weather-resistant coatings that protect your home or building from the elements and lift its curb appeal for years.",
     ],
     extra: {
-      heading: "Transformative Painting Experience with Paintocraft",
-      text: "We offer a methodical exterior painting process that starts with a comprehensive consultation and surface examination. In order to fix flaws, surface preparation entails deft sanding and careful putty application. A high-quality primer is used to provide perfect adherence and a level surface. To add colour and protection, selection of a unique paint palette is done by a colour consultant. A striking makeover is achieved through meticulous painting and attention to detail. A thorough quality assessment marks the end of the procedure and guarantees the improved durability and appearance of the home.",
+      heading: "A complete exterior transformation",
+      text: "Every exterior project starts with a detailed consultation and a close look at your surfaces. We sand and fill every flaw, apply a high-quality primer for a level, well-bonded base, and help you choose a palette with our colour consultant. Then we paint with care and finish with a thorough quality check, so your home looks better and stays protected for longer.",
     },
     file: "exterior-pink-maroon-house.jpg",
     alt: "House exterior painted in maroon and white",
@@ -46,7 +48,7 @@ export const SERVICE_DETAILS = [
     id: "designer-walls",
     title: "Designer walls",
     paragraphs: [
-      "We offer stunning designer wall services that bring creativity and style to your interiors. With a variety of textures, patterns, and finishes, our expert team creates unique, personalised wall designs that reflect your taste and enhance the ambiance of any room.",
+      "Walls with real personality. Choose from textures, patterns, stencils and special finishes, and we'll create a design that reflects your taste and changes the feel of the room.",
     ],
     file: "designer-wall-spiral-texture.jpg",
     alt: "Spiral textured designer wall",
@@ -55,7 +57,7 @@ export const SERVICE_DETAILS = [
     id: "waterproofing",
     title: "Waterproofing",
     paragraphs: [
-      "We specialise in professional waterproofing services to safeguard your home or building from moisture damage. Using advanced waterproofing techniques and high-quality materials, our team ensures effective protection against leaks, cracks, and dampness, enhancing the durability and longevity of your property.",
+      "Protection where it matters most. Using proven techniques and quality materials, we seal roofs, terraces and exterior walls against leaks, cracks and damp, so your home stays stronger for longer.",
     ],
     file: "service-waterproofing-terrace.jpg",
     alt: "Workers applying waterproofing on a terrace",
@@ -65,7 +67,7 @@ export const SERVICE_DETAILS = [
     id: "false-ceiling-pop",
     title: "False ceiling & POP",
     paragraphs: [
-      "POP false ceilings, including wood-effect designs. We also handle stencil artwork and wood polish, so your walls, ceiling and woodwork come together in one job.",
+      "The finishing touch overhead. POP false ceilings, wood-effect designs, stencil artwork and wood polish, all handled by the same team.",
     ],
     file: "ceiling-led-layered-fan.jpg",
     alt: "Layered POP false ceiling with lighting and a fan",

@@ -25,8 +25,9 @@ export function TrustStrip() {
 export function InteriorDesigns() {
   return (
     <section className="pc-wrap gal" aria-labelledby="more-h">
-      <p className="eyebrow">Our interior painting projects</p>
-      <CoatHeading id="more-h">Interior designs <em>by Paintocraft</em></CoatHeading>
+      <p className="eyebrow">Interior painting</p>
+      <CoatHeading id="more-h">Interior designs by Paintocraft</CoatHeading>
+      <p className="lead">A few of the rooms we&apos;ve given a new character.</p>
       <ul>
         {MORE_WORK.map((p) => (
           <li key={p.file}>
@@ -49,13 +50,12 @@ export function Reviews() {
   return (
     <section className="pc-wrap rvw" id="reviews" aria-labelledby="reviews-h">
       <p className="eyebrow">Client reviews</p>
-      <CoatHeading id="reviews-h">What our clients have <em>to say about us</em></CoatHeading>
+      <CoatHeading id="reviews-h">What our clients say</CoatHeading>
       <ul>
         {[1, 2, 3].map((n) => (
           <li key={n}>
-            <b>[CLIENT REVIEW]</b>
-            <p>Placeholder. A real review from a Paintocraft client will go here.</p>
-            <span>[CLIENT NAME], [AREA]</span>
+            <b>[Client review to come]</b>
+            <span>[Client name], [Area]</span>
           </li>
         ))}
       </ul>
@@ -68,15 +68,15 @@ export function Booking() {
     <section className="pc-wrap bk" id="book" aria-labelledby="book-h">
       <div>
         <p className="eyebrow">Book a visit</p>
-        <CoatHeading id="book-h" primer="#DCD3C4">Book your <em>free site visit</em></CoatHeading>
-        <p className="intro">Tell us about your home. We will message you on WhatsApp to fix a time for the visit and the exact estimate.</p>
+        <CoatHeading id="book-h" primer="#DCD3C4">Book your <em>free</em> site visit</CoatHeading>
+        <p className="intro">Tell us a little about your home. We&apos;ll reply on WhatsApp to fix a time, then visit, measure and share an exact estimate.</p>
         <ClipReveal className="ph">
           <Image src="/images/stock/booking-couple-relaxing-at-home.webp" alt="A couple relaxing at home while a wall is being painted" fill sizes="(min-width: 900px) 540px, 90vw" style={{ objectPosition: "50% 60%" }} />
         </ClipReveal>
         <ul>
           <li><a href={`tel:${SITE.phoneTel}`}><IconPhone className="h-4 w-4" /> {SITE.phoneDisplay}</a></li>
           <li><a href={waLink()} target="_blank" rel="noopener noreferrer"><IconWhatsApp className="h-4 w-4" /> Chat on WhatsApp</a></li>
-          <li>Service area: Pune</li>
+          <li>Serving homes across Pune</li>
         </ul>
       </div>
       <div className="form"><BookingForm /></div>

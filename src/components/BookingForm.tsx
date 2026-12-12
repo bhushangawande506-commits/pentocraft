@@ -36,41 +36,41 @@ export default function BookingForm() {
     <form onSubmit={onSubmit} className="space-y-6">
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className={lab}>Name *</label>
-          <input id="name" name="name" required autoComplete="name" className={field} />
+          <label htmlFor="name" className={lab}>Your name</label>
+          <input id="name" name="name" required autoComplete="name" placeholder="Priya Sharma" className={field} />
         </div>
         <div>
-          <label htmlFor="phone" className={lab}>Phone *</label>
-          <input id="phone" name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={field}
+          <label htmlFor="phone" className={lab}>Phone number</label>
+          <input id="phone" name="phone" type="tel" required autoComplete="tel" inputMode="tel" placeholder="98xxxxxxxx" className={field}
             aria-describedby={error ? "phone-error" : undefined} aria-invalid={error ? true : undefined} />
         </div>
       </div>
       <div>
-        <label htmlFor="email" className={lab}>Email (optional)</label>
-        <input id="email" name="email" type="email" autoComplete="email" className={field} />
+        <label htmlFor="email" className={lab}>Email</label>
+        <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" className={field} />
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="service" className={lab}>Type of service *</label>
+          <label htmlFor="service" className={lab}>Service you need</label>
           <select id="service" name="service" required defaultValue="" className={field}>
-            <option value="" disabled>Select a service</option>
+            <option value="" disabled>Choose a service</option>
             {TYPES.map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="location" className={lab}>Location in Pune *</label>
-          <input id="location" name="location" required placeholder="e.g. your area" className={field} />
+          <label htmlFor="location" className={lab}>Area in Pune</label>
+          <input id="location" name="location" required placeholder="e.g. Kharadi" className={field} />
         </div>
       </div>
       <div>
         <label htmlFor="message" className={lab}>Anything else? (optional)</label>
         <textarea id="message" name="message" rows={3} className={field} />
       </div>
-      {error && <p id="phone-error" role="alert" className="text-sm font-medium text-ink underline">{error}</p>}
+      {error && <p id="phone-error" role="alert" className="ty-small font-medium text-ink underline">{error}</p>}
       <button type="submit" className="btn btn-primary w-full sm:w-auto">
-        Send on WhatsApp
+        Request my visit
       </button>
-      <p className="text-sm text-muted">This opens WhatsApp with your details filled in. Nothing is stored on this website.</p>
+      <p className="ty-small">We&apos;ll open WhatsApp with your details filled in.</p>
     </form>
   );
 }

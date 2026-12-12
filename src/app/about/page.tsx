@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Motion";
+import { Eyebrow, Lead } from "@/components/Typography";
 import { ABOUT, PROCESS, TRUST_POINTS, waLink } from "@/lib/site";
 import { IconWhatsApp } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: { absolute: "About Paintocraft | 30+ years in paint" },
   description:
-    "Paintocraft brings 30+ years of paint industry expertise, with Asian Paints and Dulux experience, to house painting and home improvement in Pune.",
+    "Experience with Asian Paints and Dulux, precise estimates and a clean, mechanised process.",
   alternates: { canonical: "/about" },
 };
 
@@ -20,15 +21,15 @@ export default function AboutPage() {
       {/* Story */}
       <section className="wrap pb-12 pt-14 md:pb-20 md:pt-24">
         <Reveal>
-          <p className="label">About us</p>
-          <h1 className="h-xl mt-5 max-w-[16ch]">{ABOUT.heading[0]}<em>{ABOUT.heading[1]}</em></h1>
-          <p lang="hi" className="mt-8 font-serif text-3xl leading-snug md:text-4xl">{ABOUT.hindi}</p>
+          <Eyebrow>About us</Eyebrow>
+          <h1 className="ty-h2 mt-[14px]">30+ years of paint, <em>one</em> simple promise</h1>
+          <Lead className="mt-5">{ABOUT.lead}</Lead>
+          <p lang="hi" className="ty-lead mt-5 text-ink">{ABOUT.hindi}</p>
         </Reveal>
-        <div className="mt-12 grid items-start gap-10 md:mt-16 md:grid-cols-12 md:gap-14">
+        <div className="mt-11 grid items-start gap-10 md:mt-14 md:grid-cols-12 md:gap-14">
           <Reveal className="md:col-span-7">
-            <p className="font-serif text-3xl leading-tight md:text-4xl">{ABOUT.paragraphs[0]}</p>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">{ABOUT.paragraphs[1]}</p>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{ABOUT.paragraphs[2]}</p>
+            <p className="ty-body">{ABOUT.body}</p>
+            <p className="ty-lead mt-6 text-ink">{ABOUT.closing}</p>
           </Reveal>
           <Reveal className="md:col-span-5" delay={140}>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-line">
@@ -36,8 +37,8 @@ export default function AboutPage() {
                 <Image src="/images/stock/about-painter-roller-yellow-wall.webp" alt="A smiling painter holding a paint roller in front of a yellow wall" fill priority sizes="(min-width: 768px) 440px, 100vw" className="object-cover object-[30%_50%]" />
               </div>
               <div className="absolute bottom-0 left-0 bg-paper px-6 py-5">
-                <p className="font-serif text-5xl leading-none text-terracotta" data-count="30">30+</p>
-                <p className="mt-1 text-sm text-muted">years in the paint industry</p>
+                <p className="ty-num" data-count="30">30+</p>
+                <p className="ty-small mt-1">years in the paint industry</p>
               </div>
             </div>
           </Reveal>
@@ -60,8 +61,8 @@ export default function AboutPage() {
             {TRUST_POINTS.map((t, i) => (
               <li key={t} className="border-t border-ink/70 pt-5">
                 <Reveal delay={i * 80}>
-                  <p className="font-serif text-2xl text-terracotta">{num(i)}</p>
-                  <p className="mt-3 font-serif text-2xl leading-snug md:text-3xl">{t}</p>
+                  <p className="ty-num">{num(i)}</p>
+                  <p className="ty-h3 mt-3">{t}</p>
                 </Reveal>
               </li>
             ))}
@@ -73,16 +74,17 @@ export default function AboutPage() {
       <section id="process" className="on-dark section bg-blue text-paper" aria-labelledby="process-h">
         <div className="wrap">
           <Reveal>
-            <p className="label">How we work</p>
-            <h2 id="process-h" className="h-lg mt-4 max-w-3xl"><span data-coat>A clear 6-step process, <em>from visit to handover</em></span></h2>
+            <Eyebrow>How we work</Eyebrow>
+            <h2 id="process-h" className="ty-h2 mt-[14px] text-white"><span data-coat>Six careful steps, from first visit to <em>final coat</em></span></h2>
+            <Lead className="mt-5">A clear, methodical process means fewer surprises and a finish that lasts.</Lead>
           </Reveal>
-          <ol data-paintline className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 xl:grid-cols-6">
+          <ol data-paintline className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 xl:grid-cols-6">
             {PROCESS.map((s, i) => (
               <li key={s.title} className="border-t border-paper/40 pt-5">
                 <Reveal delay={(i % 3) * 80}>
-                  <p className="step-num font-serif text-4xl leading-none text-sun">{num(i)}</p>
-                  <h3 className="mt-4 text-base font-semibold leading-snug" style={{ fontFamily: "var(--font-sans)" }}>{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-dark-muted">{s.text}</p>
+                  <p className="step-num ty-num">{num(i)}</p>
+                  <h3 className="ty-h3 mt-4 text-white xl:!text-[19px]">{s.title}</h3>
+                  <p className="ty-body mt-2">{s.text}</p>
                 </Reveal>
               </li>
             ))}
@@ -94,8 +96,8 @@ export default function AboutPage() {
       <section className="section" aria-labelledby="cta-h">
         <div className="wrap flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <Reveal>
-            <p className="label">Book a visit</p>
-            <h2 id="cta-h" className="h-lg mt-4"><span data-coat>Book your <em>free site visit</em></span></h2>
+            <Eyebrow>Book a visit</Eyebrow>
+            <h2 id="cta-h" className="ty-h2 mt-[14px]"><span data-coat>Book your <em>free</em> site visit</span></h2>
           </Reveal>
           <Reveal className="flex flex-col gap-3 sm:flex-row" delay={120}>
             <Link href="/contact" className="btn btn-primary">Book a free site visit</Link>

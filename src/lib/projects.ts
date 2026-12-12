@@ -7,7 +7,7 @@ export type Project = { file: string; type: ProjectType; alt: string; title?: st
 // Everything else shows its category only (never invented locations).
 export const PROJECTS: Project[] = [
   { file: "project-designer-wall-belcastel-keshavnagar.jpg", type: "Designer wall", title: "Designer wall", area: "Belcastel, Keshavnagar", alt: "Blue designer stencil wall in Belcastel, Keshavnagar" },
-  { file: "project-wood-effect-pop-koregaon-park.jpg", type: "Ceiling", title: "Wood effect POP", area: "Koregaon Park", alt: "Wood effect POP ceiling in Koregaon Park" },
+  { file: "project-wood-effect-pop-koregaon-park.jpg", type: "Ceiling", title: "Wood-effect POP ceiling", area: "Koregaon Park", alt: "Wood-effect POP ceiling in Koregaon Park" },
   { file: "project-geometric-wall-kharadi.jpg", type: "Designer wall", title: "Geometric wall design", area: "Kharadi", alt: "Geometric feature wall in Kharadi" },
   { file: "project-geometric-colour-wall.jpg", type: "Designer wall", alt: "Bold geometric colour wall" },
   { file: "designer-wall-orange-stripes.jpg", type: "Designer wall", alt: "Orange and cream striped wall" },

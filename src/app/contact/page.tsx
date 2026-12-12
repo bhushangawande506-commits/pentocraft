@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import BookingForm from "@/components/BookingForm";
 import { Reveal } from "@/components/Motion";
+import { Eyebrow, Lead } from "@/components/Typography";
 import { IconPhone, IconPin, IconWhatsApp } from "@/components/Icons";
-import { SERVICES_CONTACT } from "@/lib/services";
+import { CONTACT_NOTE } from "@/lib/services";
 import { SITE, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: { absolute: "Book a free site visit | Paintocraft" },
   description:
-    "Book a free site visit with Paintocraft in Pune. Call or message us on WhatsApp at +91 91589 00012, or send your details and we will reply on WhatsApp.",
+    "Tell us about your home in Pune and get an exact estimate before work begins.",
   alternates: { canonical: "/contact" },
 };
 
@@ -17,45 +18,45 @@ export default function ContactPage() {
   return (
     <section className="wrap pb-20 pt-14 md:pb-28 md:pt-24" aria-labelledby="contact-h">
       <Reveal>
-        <p className="label">Book a visit</p>
-        <h1 id="contact-h" className="h-xl mt-5 max-w-[18ch]">Book your <em>free site visit</em></h1>
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
-          Tell us about your home. We will message you on WhatsApp to fix a time for the visit and the exact estimate.
-        </p>
+        <Eyebrow>Contact</Eyebrow>
+        <h1 id="contact-h" className="ty-h2 mt-[14px]">Let&apos;s talk about your home</h1>
+        <Lead className="mt-5">
+          Book a free site visit and we&apos;ll visit, measure and share an exact estimate. No guesswork, no surprises.
+        </Lead>
       </Reveal>
 
-      <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-20">
+      <div className="mt-11 grid gap-12 md:mt-14 lg:grid-cols-12 lg:gap-20">
         <Reveal className="lg:col-span-5">
           <ul className="border-t border-ink/70">
             <li className="flex items-center gap-4 border-b border-line py-5">
               <IconPhone className="h-5 w-5 shrink-0" />
               <div>
-                <p className="label">Phone</p>
-                <a href={`tel:${SITE.phoneTel}`} className="mt-1 block font-serif text-3xl leading-none">{SITE.phoneDisplay}</a>
+                <p className="label">WhatsApp / phone</p>
+                <a href={`tel:${SITE.phoneTel}`} className="ty-h3 mt-1 block">{SITE.phoneDisplay}</a>
               </div>
             </li>
             <li className="flex items-center gap-4 border-b border-line py-5">
               <IconWhatsApp className="h-5 w-5 shrink-0" />
               <div>
                 <p className="label">WhatsApp</p>
-                <a href={waLink()} target="_blank" rel="noopener noreferrer" className="mt-1 block font-serif text-3xl leading-none underline decoration-1 underline-offset-4">Chat on WhatsApp</a>
+                <a href={waLink()} target="_blank" rel="noopener noreferrer" className="ty-h3 mt-1 block underline decoration-1 underline-offset-4">Chat on WhatsApp</a>
               </div>
             </li>
             <li className="flex items-center gap-4 border-b border-line py-5">
               <IconPin className="h-5 w-5 shrink-0" />
               <div>
                 <p className="label">Service area</p>
-                <p className="mt-1 font-serif text-3xl leading-none">Pune</p>
+                <p className="ty-h3 mt-1">Serving homes across Pune</p>
               </div>
             </li>
           </ul>
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8 w-full sm:w-auto">
             <IconWhatsApp className="h-5 w-5" /> Chat on WhatsApp
           </a>
-          <p className="mt-8 max-w-md leading-relaxed text-muted">{SERVICES_CONTACT}</p>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <p className="ty-body mt-8 max-w-md">{CONTACT_NOTE}</p>
+          <ul className="ty-small mt-6 flex flex-wrap gap-x-5 gap-y-2">
             {SITE.social.map((s) => (
-              <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-muted">{s.label}</a></li>
+              <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink">{s.label}</a></li>
             ))}
           </ul>
           <div data-clip className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[2px] bg-line">

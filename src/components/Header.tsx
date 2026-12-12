@@ -48,7 +48,7 @@ export default function Header() {
           <ul>
             {LINKS.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 font-serif text-2xl">
+                <Link href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 text-xl font-medium">
                   {n.label}
                 </Link>
               </li>

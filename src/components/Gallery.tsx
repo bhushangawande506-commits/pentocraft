@@ -9,6 +9,13 @@ import { IconArrow, IconClose } from "./Icons";
 
 const colourOf = (f: string) => (colours as Record<string, string>)[f];
 const dimsOf = (f: string) => (dims as Record<string, { w: number; h: number }>)[f];
+const FILTER_LABEL: Record<ProjectType | "All", string> = {
+  All: "All",
+  Interior: "Interior",
+  Exterior: "Exterior",
+  "Designer wall": "Designer walls",
+  Ceiling: "Ceilings",
+};
 
 function caption(p: Project) {
   return [p.title ?? p.type, p.area].filter(Boolean).join(", ");
@@ -53,7 +60,7 @@ export default function Gallery() {
             onClick={() => { setFilter(t); setOpen(null); }}
             className={`btn !px-5 !py-2.5 !text-sm ${filter === t ? "btn-primary" : "btn-outline"}`}
           >
-            {t}
+            {FILTER_LABEL[t]}
           </button>
         ))}
       </div>
@@ -76,8 +83,8 @@ export default function Gallery() {
                     <span className="h-12 w-12 shrink-0 rounded-[2px]" style={{ background: c }} aria-hidden />
                     <span className="min-w-0 flex-1">
                       <span className="label block">{p.type}</span>
-                      {p.title && <span className="mt-1 block font-serif text-2xl leading-tight">{p.title}</span>}
-                      {p.area && <span className="block text-sm text-muted">{p.area}</span>}
+                      {p.title && <span className="ty-h3 mt-1 block">{p.title}</span>}
+                      {p.area && <span className="ty-small block">{p.area}</span>}
                     </span>
                     <span className="font-mono text-xs tracking-wider text-label">{c}</span>
                   </span>
@@ -110,7 +117,7 @@ export default function Gallery() {
             />
             <div className="flex w-full max-w-3xl items-center justify-between gap-4">
               <div>
-                <p className="font-serif text-2xl leading-tight">{caption(current)}</p>
+                <p className="ty-h3 text-white">{caption(current)}</p>
                 <p className="mt-1 font-mono text-xs tracking-wider text-dark-muted">{colourOf(current.file)} · {(open ?? 0) + 1} / {items.length}</p>
               </div>
               <div className="flex gap-2">

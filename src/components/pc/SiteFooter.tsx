@@ -4,8 +4,6 @@ import { FEATURED, MORE_WORK, SITE, waLink } from "@/lib/site";
 
 const PAGES = [["Services", "/services"], ["Projects", "/projects"], ["How we work", "/#process"], ["About", "/about"], ["Contact", "/contact"]];
 
-const SOCIAL = ["Instagram", "Facebook", "LinkedIn", "X (Twitter)"].map((l) => SITE.social.find((s) => s.label === l)!);
-
 export default function SiteFooter() {
   return (
     <footer>
@@ -16,12 +14,11 @@ export default function SiteFooter() {
             return <li key={p.file} style={{ background: c }} title={c} />;
           })}
         </ul>
-        <p className="blurb">House painting and home improvement in Pune, backed by 30+ years in the paint industry.</p>
-        <p className="head">Get in touch</p>
+        <p className="blurb">House painting and home improvement in Pune, backed by 30+ years in paint.</p>
+        <p className="head">Talk to us</p>
         <ul className="touch">
-          <li><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></li>
-          <li><a href={waLink()} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li>
-          <li>Service area: Pune</li>
+          <li><a href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp {SITE.phoneDisplay}</a></li>
+          <li>Serving homes across Pune</li>
         </ul>
       </div>
       <div className="pc-wrap">
@@ -31,11 +28,12 @@ export default function SiteFooter() {
           {PAGES.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
         <nav aria-label="Social">
-          {SOCIAL.map((s) => (
+          <span className="head">Follow</span>
+          {SITE.social.map((s) => (
             <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
           ))}
         </nav>
-        <span style={{ color: "var(--mute)" }}>&copy; {new Date().getFullYear()} Paintocraft. All rights reserved.</span>
+        <span className="ty-small">&copy; 2026 Paintocraft. All rights reserved.</span>
       </div>
     </footer>
   );

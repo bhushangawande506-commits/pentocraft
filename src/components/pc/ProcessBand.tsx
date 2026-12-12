@@ -22,13 +22,16 @@ export default function ProcessSection() {
 
   return (
     <section className="pc-wrap pr" id="process">
-      <ClipReveal className="pic">
-        <Image ref={photo} src="/images/home/scaffold.webp" alt="A painter on a scaffold finishing a ceiling" width={933} height={1400} sizes="(max-width: 820px) 90vw, 560px" />
-      </ClipReveal>
+      {/* The wrapper keeps the sticky photo inside its own grid row. */}
+      <div>
+        <ClipReveal className="pic">
+          <Image ref={photo} src="/images/home/scaffold.webp" alt="A painter on a scaffold finishing a ceiling" width={933} height={1400} sizes="(max-width: 820px) 90vw, 560px" />
+        </ClipReveal>
+      </div>
       <div>
         <p className="eyebrow">How we work</p>
-        <CoatHeading primer="#2C4F73">A clear 6-step process, <em>from visit to handover</em></CoatHeading>
-        <p className="lead">A methodical process that starts with a consultation and ends with a quality check, for lasting durability and a better-looking home.</p>
+        <CoatHeading primer="#2C4F73">Six careful steps, from first visit to <em>final coat</em></CoatHeading>
+        <p className="lead">A clear, methodical process means fewer surprises and a finish that lasts.</p>
         <div className="sw" ref={wrap}>
           <div className="pl" aria-hidden="true"><i ref={fill} /></div>
           {STEPS.map((s, i) => (

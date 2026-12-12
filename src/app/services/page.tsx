@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ChapterTints, Reveal } from "@/components/Motion";
+import { Eyebrow, Lead } from "@/components/Typography";
 import { colourOf, tint } from "@/lib/colours";
-import { SERVICES_CONTACT, SERVICES_INTRO, SERVICE_DETAILS } from "@/lib/services";
+import {
+  SERVICES_CLOSING_HEADING,
+  SERVICES_CLOSING_LEAD,
+  SERVICES_INTRO,
+  SERVICE_DETAILS,
+} from "@/lib/services";
 import { waLink } from "@/lib/site";
 import { IconWhatsApp } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: { absolute: "Painting services in Pune | Paintocraft" },
   description:
-    "Interior painting, exterior painting, designer walls, waterproofing and false ceiling & POP in Pune. 30+ years of paint industry expertise and an exact quotation in Excel.",
+    "Interior and exterior painting, designer walls, waterproofing and false ceilings, by a team with 30+ years in paint.",
   alternates: { canonical: "/services" },
 };
 
@@ -21,9 +27,9 @@ export default function ServicesPage() {
     <>
       <section className="wrap pb-12 pt-14 md:pb-16 md:pt-24">
         <Reveal>
-          <p className="label">What we do</p>
-          <h1 className="h-xl mt-5 max-w-[18ch]">Everything your walls and <em>ceilings need</em></h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">{SERVICES_INTRO}</p>
+          <Eyebrow>Services</Eyebrow>
+          <h1 className="ty-h2 mt-[14px]">Everything your walls and ceilings need</h1>
+          <Lead className="mt-5">{SERVICES_INTRO}</Lead>
         </Reveal>
       </section>
 
@@ -45,29 +51,29 @@ export default function ServicesPage() {
             >
               <div className="wrap grid gap-10 md:grid-cols-12 md:gap-14">
                 <Reveal className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
-                  <p className="font-serif text-2xl text-terracotta">{num(i)}</p>
-                  <h2 id={`${s.id}-h`} className="h-lg mt-3"><span data-coat>{s.title}</span></h2>
+                  <p className="ty-num">{num(i)}</p>
+                  <h2 id={`${s.id}-h`} className="ty-h2 mt-[14px]"><span data-coat>{s.title}</span></h2>
                   {s.paragraphs.map((p) => (
-                    <p key={p} className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{p}</p>
+                    <p key={p} className="ty-body mt-5">{p}</p>
                   ))}
                   {extra && "points" in extra && (
                     <div className="mt-10 max-w-xl">
-                      <h3 className="text-3xl md:text-4xl">{extra.heading}</h3>
-                      <p className="mt-2 text-muted">{extra.subheading}</p>
+                      <h3 className="ty-h3">{extra.heading}</h3>
+                      <p className="ty-lead mt-2">{extra.subheading}</p>
                       <ul className="mt-6">
                         {extra.points.map((pt) => (
-                          <li key={pt} className="border-t border-ink/30 py-4 leading-relaxed">{pt}</li>
+                          <li key={pt} className="ty-body border-t border-ink/30 py-4">{pt}</li>
                         ))}
                       </ul>
-                      <blockquote className="mt-6 border-t border-ink pt-6 font-serif text-2xl italic leading-snug md:text-3xl">
+                      <blockquote className="ty-lead mt-6 border-t border-ink pt-6 text-ink">
                         &ldquo;{extra.quote}&rdquo;
                       </blockquote>
                     </div>
                   )}
                   {extra && "text" in extra && (
                     <div className="mt-10 max-w-xl border-t border-ink/30 pt-6">
-                      <h3 className="text-3xl md:text-4xl">{extra.heading}</h3>
-                      <p className="mt-4 leading-relaxed text-muted">{extra.text}</p>
+                      <h3 className="ty-h3">{extra.heading}</h3>
+                      <p className="ty-body mt-4">{extra.text}</p>
                     </div>
                   )}
                   {secondary && (
@@ -105,9 +111,9 @@ export default function ServicesPage() {
       <section className="section border-t border-line" aria-labelledby="cta-h">
         <div className="wrap grid items-end gap-8 md:grid-cols-12">
           <Reveal className="md:col-span-8">
-            <p className="label">Book a visit</p>
-            <h2 id="cta-h" className="h-lg mt-4"><span data-coat>Book your <em>free site visit</em></span></h2>
-            <p className="mt-5 max-w-2xl leading-relaxed text-muted">{SERVICES_CONTACT}</p>
+            <Eyebrow>Book a visit</Eyebrow>
+            <h2 id="cta-h" className="ty-h2 mt-[14px]"><span data-coat>{SERVICES_CLOSING_HEADING}</span></h2>
+            <Lead className="mt-5">{SERVICES_CLOSING_LEAD}</Lead>
           </Reveal>
           <Reveal className="flex flex-col gap-3 sm:flex-row md:col-span-4 md:justify-end" delay={120}>
             <Link href="/contact" className="btn btn-primary">Book a free site visit</Link>

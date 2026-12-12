@@ -15,9 +15,9 @@ const instrument = Instrument_Serif({ subsets: ["latin"], variable: "--font-inst
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "Paintocraft | House painting & home improvement in Pune", template: "%s | Paintocraft Pune" },
+  title: { default: "Paintocraft | House painting and home improvement in Pune", template: "%s | Paintocraft" },
   description:
-    "House painting, designer walls, waterproofing and false ceilings in Pune. 30+ years in the paint industry, exact Excel quotations and a free site visit.",
+    "Interior, exterior and designer wall painting, waterproofing and POP ceilings in Pune. 30+ years in paint, an exact estimate before we start.",
   openGraph: { siteName: "Paintocraft", locale: "en_IN", type: "website" },
 };
 export const viewport: Viewport = { themeColor: "#faf8f4" };
