@@ -99,7 +99,6 @@ export default function Gallery() {
       <dialog
         ref={dialogRef}
         aria-label="Project photo"
-        data-lenis-prevent
         onClose={() => { setOpen(null); lastFocus.current?.focus(); }}
         onClick={(e) => { if (e.target === dialogRef.current) close(); }}
         className="m-0 h-full max-h-none w-full max-w-none bg-[rgba(20,20,20,0.94)] p-0"
