@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { STEPS } from "@/lib/home";
 import { ClipReveal, CoatHeading, parallax, useScrollFrame } from "./motion";
 
-/** Sticky scaffold photo beside six steps, with a paint line that fills as you scroll. */
+/** Tall scaffold photo beside six steps, with a paint line that fills as you scroll. */
 export default function ProcessSection() {
   const wrap = useRef<HTMLDivElement>(null);
   const fill = useRef<HTMLElement>(null);
@@ -24,10 +24,7 @@ export default function ProcessSection() {
     <section className="pc-wrap pr" id="process">
       <div className="media">
         <ClipReveal className="pic">
-          <Image ref={photo} src="/images/home/scaffold.webp" alt="A painter on a scaffold finishing a ceiling" width={933} height={1400} sizes="(max-width: 820px) 90vw, 560px" />
-        </ClipReveal>
-        <ClipReveal className="wide">
-          <Image src="/images/stock/hero-couple-colour-fan.webp" alt="A couple comparing paint colour fans against a wall" fill sizes="(min-width: 1240px) 540px, 90vw" />
+          <Image ref={photo} src="/images/home/scaffold.webp" alt="A painter on a scaffold finishing a ceiling" width={933} height={1400} sizes="(max-width: 820px) 90vw, 440px" />
         </ClipReveal>
       </div>
       <div>

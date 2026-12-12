@@ -13,7 +13,7 @@ export default function ProjectsRail() {
   const frame = useRef(0);
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  const step = () => rail.current!.querySelector(".card")!.getBoundingClientRect().width + 20;
+  const step = () => rail.current!.querySelector(".card")!.getBoundingClientRect().width + parseFloat(getComputedStyle(rail.current!).columnGap);
   const go = (dir: 1 | -1) => rail.current!.scrollBy({ left: dir * step(), behavior: "smooth" });
   const setTint = (c: string) => section.current!.style.setProperty("--wk", c);
 
@@ -21,8 +21,9 @@ export default function ProjectsRail() {
     cancelAnimationFrame(frame.current);
     frame.current = requestAnimationFrame(() => {
       const cards = [...rail.current!.querySelectorAll<HTMLElement>(".card")];
-      const x = rail.current!.getBoundingClientRect().left;
-      const off = (c: HTMLElement) => Math.abs(c.getBoundingClientRect().left - x - 20);
+      // The card nearest the container's left edge sets the tint.
+      const x = rail.current!.getBoundingClientRect().left + parseFloat(getComputedStyle(rail.current!).paddingLeft);
+      const off = (c: HTMLElement) => Math.abs(c.getBoundingClientRect().left - x);
       const best = cards.reduce((a, b) => (off(b) < off(a) ? b : a));
       setTint(best.dataset.bg!);
     });
@@ -52,11 +53,10 @@ export default function ProjectsRail() {
         {WORK.map((w) => (
           <Link key={w.src} className="card" href="/projects" style={{ "--c": w.colour } as React.CSSProperties} data-bg={w.tint} onPointerEnter={() => setTint(w.tint)}>
             <ClipReveal className="ph">
-              <Image src={w.src} alt={w.alt} fill sizes="(max-width: 778px) 280px, (max-width: 1444px) 36vw, 520px" />
+              <Image src={w.src} alt={w.alt} fill sizes="(max-width: 933px) 280px, (max-width: 1400px) 30vw, 420px" />
             </ClipReveal>
             <b>{w.title}</b>
-            <span>{w.area}</span>
-            {w.label && <small>{w.label}</small>}
+            <span>{w.label ? `${w.area} · ${w.label}` : w.area}</span>
           </Link>
         ))}
       </div>
