@@ -26,7 +26,8 @@ export default function ProcessSection() {
         <Image ref={photo} src="/images/home/scaffold.webp" alt="A painter on a scaffold finishing a ceiling" width={933} height={1400} sizes="(max-width: 820px) 90vw, 560px" />
       </ClipReveal>
       <div>
-        <CoatHeading primer="#2C4F73">Transformative painting, step by step</CoatHeading>
+        <p className="eyebrow">How we work</p>
+        <CoatHeading primer="#2C4F73">A clear 6-step process, <em>from visit to handover</em></CoatHeading>
         <p className="lead">A methodical process that starts with a consultation and ends with a quality check, for lasting durability and a better-looking home.</p>
         <div className="sw" ref={wrap}>
           <div className="pl" aria-hidden="true"><i ref={fill} /></div>
@@ -38,6 +39,9 @@ export default function ProcessSection() {
           ))}
         </div>
       </div>
+      <ClipReveal className="wide">
+        <Image src="/images/stock/hero-couple-colour-fan.webp" alt="A couple comparing paint colour fans against a wall" fill sizes="(min-width: 1240px) 1120px, 90vw" />
+      </ClipReveal>
     </section>
   );
 }

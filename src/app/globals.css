@@ -2,22 +2,23 @@
 @import "./pc.css";
 
 @theme {
-  --color-paper: #faf8f4;
-  --color-ink: #141414;
-  --color-muted: #4a4a4a;
-  --color-label: #5a5a5a;
-  --color-line: #d9d4cb;
-  --color-dark-muted: #bdbdbd;
+  --color-paper: #ffffff;
   --color-coral: #a8492f;
+  --color-terracotta: #a8492f;
   --color-teal: #163f45;
   --color-blue: #1f3d5c;
   --color-sun: #d9b26a;
   --color-stone: #ece6dc;
+  --color-ink: #141414;
+  --color-muted: #4a4a4a;
+  --color-label: #5a5a5a;
+  --color-line: #d9d4cb;
+  --color-dark-muted: #d5dee8;
   --font-sans: var(--font-inter-tight), system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
 }
 
-:root { --page-bg: #faf8f4; }
+:root { --page-bg: #ffffff; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
@@ -25,13 +26,13 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-  transition: background-color 0.9s ease;
 }
-h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.015em; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.02em; }
+h1.h-xl { letter-spacing: -0.035em; }
 em { font-style: italic; }
 
-:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: 3px; }
+::selection { background: var(--color-terracotta); color: #fff; }
 
 /* Layout helpers */
 .wrap { max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
@@ -45,18 +46,15 @@ em { font-style: italic; }
 .h-xl { font-size: clamp(3rem, 8.2vw, 6.25rem); line-height: 1; }
 .h-lg { font-size: clamp(2.25rem, 4.6vw, 4rem); line-height: 1.05; }
 
-/* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 14px 28px; font-size: 15px; font-weight: 500; transition: background-color .2s, color .2s; white-space: nowrap; }
-.btn-primary { background: var(--color-ink); color: var(--color-paper); border: 1px solid var(--color-ink); }
-.btn-primary:hover { background: #2c2c2c; }
+/* Buttons: terracotta primary, outline secondary, paint-fill hover (from the prototype) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 14px 28px; font-size: 15px; font-weight: 500; white-space: nowrap;
+  --fill: var(--color-ink); --on: #fff; background-image: linear-gradient(var(--fill), var(--fill)); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 0%; background-origin: border-box;
+  transition: transform .5s cubic-bezier(.22,1,.36,1), background-size .7s cubic-bezier(.22,1,.36,1), color .5s, border-color .5s; }
+.btn:hover { transform: translateY(-2px); background-size: 100% 100%; color: var(--on); border-color: var(--fill); }
+.btn-primary { background-color: var(--color-terracotta); color: #fff; border: 1px solid var(--color-terracotta); }
 .btn-outline { border: 1px solid var(--color-ink); color: var(--color-ink); }
-.btn-outline:hover { background: var(--color-ink); color: var(--color-paper); }
-.on-dark .btn-outline { border-color: var(--color-paper); color: var(--color-paper); }
-.on-dark :focus-visible { outline-color: var(--color-paper); }
-
-/* Colour chapters: tinted bands. With JS, the page background eases between tints instead. */
-.chapter { background-color: var(--tint); }
-html[data-js] .chapter { background-color: transparent; }
+.on-dark .btn-outline { border-color: #fff; color: #fff; --fill: #fff; --on: var(--color-ink); }
+.on-dark :focus-visible { outline-color: #fff; }
 
 /* Gentle reveal on scroll (only hidden when JS is running) */
 html[data-js] .reveal:not(.in) { opacity: 0; transform: translateY(16px); }
@@ -66,4 +64,37 @@ html[data-js] .reveal:not(.in) { opacity: 0; transform: translateY(16px); }
   html { scroll-behavior: auto; }
   body, .reveal { transition: none; }
   html[data-js] .reveal:not(.in) { opacity: 1; transform: none; }
+}
+
+/* ---------- Motion from the approved prototype ---------- */
+
+/* "Two-coat" primer pass over section headings */
+[data-coat] { position: relative; display: block; width: fit-content; --primer: #e6ded1; }
+.bg-stone [data-coat] { --primer: #d9cfbd; }
+.on-dark [data-coat] { --primer: #2c4f73; }
+[data-coat]::before { content: ""; position: absolute; inset: -.06em -.12em; background: var(--primer); transform: scaleX(0); transform-origin: left; z-index: 1; pointer-events: none; }
+[data-coat][data-go]::before { animation: coat 1.5s cubic-bezier(.65,0,.35,1) both; }
+@keyframes coat { 0% { transform: scaleX(0); transform-origin: left } 46% { transform: scaleX(1); transform-origin: left } 54% { transform: scaleX(1); transform-origin: right } 100% { transform: scaleX(0); transform-origin: right } }
+
+/* Paint line on the "How we work" steps: each step's top rule fills with paint in turn */
+[data-paintline] > li { position: relative; --f: 0; }
+[data-paintline] > li::before { content: ""; position: absolute; left: 0; top: -2px; height: 3px; width: calc(var(--f) * 100%); border-radius: 3px; background: var(--color-sun); }
+[data-paintline] > li[data-head]::after { content: ""; position: absolute; left: calc(var(--f) * 100% - 5.5px); top: -3px; width: 11px; height: 14px; background: var(--color-sun); border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* image clip reveal */
+  html[data-js] [data-clip] { clip-path: inset(12% 0 12% 0); transition: clip-path 1.2s cubic-bezier(.2,.7,.1,1); }
+  html[data-js] [data-clip] img { transform: scale(1.18); transition: transform 1.6s cubic-bezier(.2,.7,.1,1), translate .1s linear; }
+  html[data-js] [data-clip][data-in] { clip-path: inset(0 0 0 0); }
+  html[data-js] [data-clip][data-in] img { transform: scale(1); }
+  /* light parallax */
+  html[data-js] [data-par] { scale: 1.12; will-change: translate; }
+  /* steps light up as the line reaches them (both states stay above 4.5:1) */
+  html[data-js] [data-paintline] .step-num, html[data-js] [data-paintline] h3 { transition: color .8s; }
+  html[data-js] [data-paintline] > li:not([data-on]) .step-num { color: #9fb3c8; }
+  html[data-js] [data-paintline] > li:not([data-on]) h3 { color: #d5dee8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-paintline] > li::before { width: 100%; }
 }

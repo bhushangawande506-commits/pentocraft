@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
 import { IconClose, IconMenu } from "./Icons";
 
+const LINKS = [...NAV, { label: "Contact", href: "/contact" }];
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -22,7 +24,7 @@ export default function Header() {
           <span className="font-serif text-[28px] leading-none tracking-tight">Paintocraft</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
-          {NAV.map((n) => (
+          {LINKS.map((n) => (
             <Link key={n.href} href={n.href} className="text-sm text-muted hover:text-ink">
               {n.label}
             </Link>
@@ -44,7 +46,7 @@ export default function Header() {
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="wrap border-t border-line pb-6 md:hidden" style={{ background: "var(--page-bg)" }}>
           <ul>
-            {NAV.map((n) => (
+            {LINKS.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 font-serif text-2xl">
                   {n.label}

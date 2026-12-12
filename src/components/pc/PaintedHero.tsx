@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { waLink } from "@/lib/site";
+import { useEffect, useRef, useState } from "react";
+import { IconClose, IconMenu } from "@/components/Icons";
+import { NAV, waLink } from "@/lib/site";
 import Button from "./Button";
 import { CountUp } from "./motion";
 
@@ -14,11 +15,20 @@ const WALLS = [
   ["Kharadi Slate", "From a geometric wall in Kharadi", "#3A454C"],
 ] as const;
 
+const LINKS = [...NAV, { label: "Contact", href: "/contact" }];
+
 const PAINT_MS = 5600;
 const PAUSE_MS = 7000;
 
 /** Painted-wall hero: a plaster wall that soft brush strokes paint into one colour after another. */
 export default function PaintedHero() {
+  const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menu]);
   const heroRef = useRef<HTMLElement>(null);
   const wallRef = useRef<HTMLCanvasElement>(null);
   const sunRef = useRef<HTMLCanvasElement>(null);
@@ -207,15 +217,22 @@ export default function PaintedHero() {
           Paintocraft
         </Link>
         <nav aria-label="Main">
-          <a className="lk" href="#work">Work</a>
-          <a className="lk" href="#services">Services</a>
-          <a className="lk" href="#process">Process</a>
+          {LINKS.map((n) => <Link key={n.href} className="lk" href={n.href}>{n.label}</Link>)}
           <Link className="pc-btn" href="/contact"><span>Book a visit</span></Link>
+          <button type="button" className="menu-btn" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="hero-menu" onClick={() => setMenu(!menu)}>
+            {menu ? <IconClose /> : <IconMenu />}
+          </button>
         </nav>
       </div>
+      {menu && (
+        <nav id="hero-menu" className="menu" aria-label="Mobile">
+          {LINKS.map((n) => <Link key={n.href} className="m" href={n.href} onClick={() => setMenu(false)}>{n.label}</Link>)}
+          <Link className="pc-btn solid" href="/contact" onClick={() => setMenu(false)}>Book a visit</Link>
+        </nav>
+      )}
       <div className="hb">
         <div className="l">
-          <span className="kicker">House painting &amp; home improvement, Pune</span>
+          <span className="kicker">House painting &amp; home improvement · Pune</span>
           <h1>The home of your dreams, <i>painted right.</i></h1>
           <p>We manage your budget, measurements and process with precise tools, so your painting is swift, clean and hassle-free.</p>
           <div className="row">

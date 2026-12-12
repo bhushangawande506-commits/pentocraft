@@ -58,7 +58,7 @@ export default function ContactPage() {
               <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-muted">{s.label}</a></li>
             ))}
           </ul>
-          <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[2px] bg-line">
+          <div data-clip className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[2px] bg-line">
             <Image src="/images/stock/booking-couple-relaxing-at-home.webp" alt="A couple relaxing at home while a wall is being painted" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-[50%_60%]" />
           </div>
         </Reveal>

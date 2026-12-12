@@ -94,3 +94,10 @@ The new Home page uses the wording of `docs/paintocraft-prototype`. These lines 
 
 Not carried over from the prototype: its footer text "Prototype for review" (replaced by the
 site's existing copyright line).
+
+## Previous Home content restored to the new Home page
+
+Where the prototype Home and the previous Home (commit 50ffca5) had the same section, the previous
+wording is now used: hero kicker, service descriptions, the six process steps, and the headings
+"Our recent projects in Pune", "Everything your walls and ceilings need" and "A clear 6-step process,
+from visit to handover". The prototype lines they replace (listed above) are no longer shown.

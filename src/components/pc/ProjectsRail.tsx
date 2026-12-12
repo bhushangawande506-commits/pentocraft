@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { WORK } from "@/lib/home";
+import { IconArrow } from "@/components/Icons";
 import { ClipReveal, CoatHeading } from "./motion";
 
 /** Sideways project gallery; the band takes a tint from the project in view. */
@@ -30,10 +31,16 @@ export default function ProjectsRail() {
   return (
     <section className="wk" id="work" ref={section}>
       <div className="pc-wrap hd">
-        <CoatHeading primer="rgba(255,255,255,.55)">Recent work across Pune</CoatHeading>
-        <div className="arr">
-          <button type="button" aria-label="Previous project" onClick={() => go(-1)}>←</button>
-          <button type="button" aria-label="Next project" onClick={() => go(1)}>→</button>
+        <div>
+          <p className="eyebrow">Recent work</p>
+          <CoatHeading primer="rgba(255,255,255,.55)">Our recent <em>projects</em> in Pune</CoatHeading>
+        </div>
+        <div className="side">
+          <Link href="/projects" className="more">See more projects <IconArrow className="h-4 w-4" /></Link>
+          <div className="arr">
+            <button type="button" aria-label="Previous project" onClick={() => go(-1)}>←</button>
+            <button type="button" aria-label="Next project" onClick={() => go(1)}>→</button>
+          </div>
         </div>
       </div>
       <div
@@ -49,6 +56,7 @@ export default function ProjectsRail() {
             </ClipReveal>
             <b>{w.title}</b>
             <span>{w.area}</span>
+            {w.hex && <small>{w.label}<code>{w.hex}</code></small>}
           </Link>
         ))}
       </div>

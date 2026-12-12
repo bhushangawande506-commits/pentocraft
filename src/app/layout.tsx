@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import HideOnHome from "@/components/pc/HideOnHome";
 import SmoothScroll from "@/components/pc/SmoothScroll";
+import Effects from "@/components/motion/Effects";
 import { SITE } from "@/lib/site";
 
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", weight: ["400", "500", "600"], display: "swap" });
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <HideOnHome><Footer /></HideOnHome>
         <WhatsAppFloat />
+        <Effects />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
