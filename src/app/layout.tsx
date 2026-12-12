@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,7 +8,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600"], display: "swap" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", weight: ["600", "700"], display: "swap" });
+const instrument = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument", weight: "400", style: ["normal", "italic"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     "House painting, designer walls, waterproofing and false ceilings in Pune. 30+ years in the paint industry, exact Excel quotations and a free site visit.",
   openGraph: { siteName: "Paintocraft", locale: "en_IN", type: "website" },
 };
-export const viewport: Viewport = { themeColor: "#16202e" };
+export const viewport: Viewport = { themeColor: "#faf8f4" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -33,9 +34,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${grotesk.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${instrument.variable}`}>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+        <Script id="js-flag" strategy="beforeInteractive">{"document.documentElement.dataset.js=1"}</Script>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2">
           Skip to content
         </a>
         <Header />

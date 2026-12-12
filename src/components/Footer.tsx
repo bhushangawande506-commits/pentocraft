@@ -1,41 +1,47 @@
-import Image from "next/image";
 import Link from "next/link";
+import colours from "@/lib/colours.json";
 import { NAV, SITE } from "@/lib/site";
 
 export default function Footer() {
+  const chips = Object.values(colours as Record<string, string>);
   return (
-    <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
-        <div>
-          <Image src="/images/logo.png" alt="Paintocraft" width={52} height={40} className="h-10 w-auto" />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-            House painting and home improvement in Pune, backed by 30+ years in the paint industry.
-          </p>
+    <footer className="border-t border-line">
+      <div className="wrap py-14 md:py-16">
+        <ul className="flex flex-wrap gap-2" aria-label="Colours from our work">
+          {chips.map((c, i) => (
+            <li key={i} className="h-9 w-9 rounded-[2px]" style={{ background: c }} title={c} />
+          ))}
+        </ul>
+        <div className="mt-12 grid gap-10 md:grid-cols-4">
+          <div className="md:col-span-2">
+            <p className="font-serif text-5xl leading-none md:text-6xl">Paintocraft</p>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
+              House painting and home improvement in Pune, backed by 30+ years in the paint industry.
+            </p>
+          </div>
+          <div>
+            <h2 className="label font-sans" style={{ fontFamily: "var(--font-sans)" }}>Explore</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {NAV.map((n) => (
+                <li key={n.href}><Link href={n.href} className="text-muted hover:text-ink">{n.label}</Link></li>
+              ))}
+              <li><Link href="/contact" className="text-muted hover:text-ink">Contact</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="label" style={{ fontFamily: "var(--font-sans)" }}>Get in touch</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              <li><a href={`tel:${SITE.phoneTel}`} className="hover:text-ink">{SITE.phoneDisplay}</a></li>
+              <li>Service area: Pune</li>
+            </ul>
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {SITE.social.map((s) => (
+                <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className="text-muted underline underline-offset-4 hover:text-ink">{s.label}</a></li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-white/60">Explore</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {NAV.map((n) => (
-              <li key={n.href}><Link href={n.href} className="text-white/80 hover:text-white">{n.label}</Link></li>
-            ))}
-            <li><Link href="/contact" className="text-white/80 hover:text-white">Contact</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-white/60">Get in touch</h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-            <li><a href={`tel:${SITE.phoneTel}`} className="hover:text-white">{SITE.phoneDisplay}</a></li>
-            <li>Service area: Pune</li>
-          </ul>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {SITE.social.map((s) => (
-              <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">{s.label}</a></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs text-white/50">
-        &copy; {new Date().getFullYear()} Paintocraft. All rights reserved.
+        <p className="mt-12 text-xs text-label">&copy; {new Date().getFullYear()} Paintocraft. All rights reserved.</p>
       </div>
     </footer>
   );

@@ -1,20 +1,62 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #16202e;
-  --color-muted: #4a5260;
-  --color-soft: #f6f4f0;
-  --color-line: #e7e4de;
-  --color-accent: #c2410c;
-  --color-accent-dark: #9a3412;
+  --color-paper: #faf8f4;
+  --color-ink: #141414;
+  --color-muted: #4a4a4a;
+  --color-label: #5a5a5a;
+  --color-line: #d9d4cb;
+  --color-dark-muted: #bdbdbd;
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
 }
 
+:root { --page-bg: #faf8f4; }
+
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+body {
+  background-color: var(--page-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.9s ease;
+}
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.015em; }
+em { font-style: italic; }
 
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Layout helpers */
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px) { .wrap { padding-inline: 40px; } }
+.section { padding-block: 64px; }
+@media (min-width: 768px) { .section { padding-block: 96px; } }
+
+.label { font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-label); }
+.on-dark .label, .label.on-dark { color: var(--color-dark-muted); }
+
+.h-xl { font-size: clamp(3rem, 8.2vw, 6.25rem); line-height: 1; }
+.h-lg { font-size: clamp(2.25rem, 4.6vw, 4rem); line-height: 1.05; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 14px 28px; font-size: 15px; font-weight: 500; transition: background-color .2s, color .2s; white-space: nowrap; }
+.btn-primary { background: var(--color-ink); color: var(--color-paper); border: 1px solid var(--color-ink); }
+.btn-primary:hover { background: #2c2c2c; }
+.btn-outline { border: 1px solid var(--color-ink); color: var(--color-ink); }
+.btn-outline:hover { background: var(--color-ink); color: var(--color-paper); }
+.on-dark .btn-outline { border-color: var(--color-paper); color: var(--color-paper); }
+.on-dark :focus-visible { outline-color: var(--color-paper); }
+
+/* Colour chapters: tinted bands. With JS, the page background eases between tints instead. */
+.chapter { background-color: var(--tint); }
+html[data-js] .chapter { background-color: transparent; }
+
+/* Gentle reveal on scroll (only hidden when JS is running) */
+html[data-js] .reveal:not(.in) { opacity: 0; transform: translateY(16px); }
+.reveal { transition: opacity .8s ease, transform .8s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .reveal { transition: none; }
+  html[data-js] .reveal:not(.in) { opacity: 1; transform: none; }
+}

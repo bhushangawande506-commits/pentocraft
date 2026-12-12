@@ -4,7 +4,8 @@ import { SITE } from "@/lib/site";
 
 const TYPES = ["Interior painting", "Exterior painting", "Designer walls", "Waterproofing", "False ceiling & POP"];
 const field =
-  "mt-1.5 w-full rounded-lg border border-line bg-white px-3.5 py-3 text-base text-ink placeholder:text-muted/60";
+  "mt-1 w-full rounded-none border-0 border-b border-ink/40 bg-transparent px-0 py-3 text-base text-ink placeholder:text-label focus:border-ink focus:outline-none focus-visible:outline-none";
+const lab = "label";
 
 export default function BookingForm() {
   const [error, setError] = useState("");
@@ -32,41 +33,41 @@ export default function BookingForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4" noValidate={false}>
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="space-y-6">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm font-medium">Name *</label>
+          <label htmlFor="name" className={lab}>Name *</label>
           <input id="name" name="name" required autoComplete="name" className={field} />
         </div>
         <div>
-          <label htmlFor="phone" className="text-sm font-medium">Phone *</label>
+          <label htmlFor="phone" className={lab}>Phone *</label>
           <input id="phone" name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={field}
             aria-describedby={error ? "phone-error" : undefined} aria-invalid={error ? true : undefined} />
         </div>
       </div>
       <div>
-        <label htmlFor="email" className="text-sm font-medium">Email (optional)</label>
+        <label htmlFor="email" className={lab}>Email (optional)</label>
         <input id="email" name="email" type="email" autoComplete="email" className={field} />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="service" className="text-sm font-medium">Type of service *</label>
+          <label htmlFor="service" className={lab}>Type of service *</label>
           <select id="service" name="service" required defaultValue="" className={field}>
             <option value="" disabled>Select a service</option>
             {TYPES.map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="location" className="text-sm font-medium">Location in Pune *</label>
+          <label htmlFor="location" className={lab}>Location in Pune *</label>
           <input id="location" name="location" required placeholder="e.g. your area" className={field} />
         </div>
       </div>
       <div>
-        <label htmlFor="message" className="text-sm font-medium">Anything else? (optional)</label>
+        <label htmlFor="message" className={lab}>Anything else? (optional)</label>
         <textarea id="message" name="message" rows={3} className={field} />
       </div>
-      {error && <p id="phone-error" role="alert" className="text-sm font-medium text-accent">{error}</p>}
-      <button type="submit" className="w-full rounded-lg bg-accent px-6 py-3.5 font-semibold text-white hover:bg-accent-dark sm:w-auto">
+      {error && <p id="phone-error" role="alert" className="text-sm font-medium text-ink underline">{error}</p>}
+      <button type="submit" className="btn btn-primary w-full sm:w-auto">
         Send on WhatsApp
       </button>
       <p className="text-sm text-muted">This opens WhatsApp with your details filled in. Nothing is stored on this website.</p>

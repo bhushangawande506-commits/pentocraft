@@ -57,7 +57,14 @@ export const PROCESS = [
 ];
 
 export const FEATURED = [
-  { title: "Designer wall", area: "Belcastel, Keshavnagar", src: "/images/project-designer-wall-belcastel-keshavnagar.jpg" },
-  { title: "Wood effect POP", area: "Koregaon Park", src: "/images/project-wood-effect-pop-koregaon-park.jpg" },
-  { title: "Geometric wall design", area: "Kharadi", src: "/images/project-geometric-wall-kharadi.jpg" },
+  { title: "Designer wall", area: "Belcastel, Keshavnagar", label: "Designer walls", file: "project-designer-wall-belcastel-keshavnagar.jpg", alt: "Blue designer stencil wall in Belcastel, Keshavnagar" },
+  { title: "Wood effect POP", area: "Koregaon Park", label: "False ceiling & POP", file: "project-wood-effect-pop-koregaon-park.jpg", alt: "Wood effect POP ceiling in Koregaon Park" },
+  { title: "Geometric wall design", area: "Kharadi", label: "Designer walls", file: "project-geometric-wall-kharadi.jpg", alt: "Geometric feature wall in Kharadi" },
+];
+
+// Gallery photos with no known project name or area: category only (never invent locations).
+export const MORE_WORK = [
+  { label: "Designer walls", file: "project-geometric-colour-wall.jpg", alt: "Bold geometric colour wall" },
+  { label: "Designer walls", file: "designer-wall-orange-stripes.jpg", alt: "Orange and cream striped wall" },
+  { label: "Interior painting", file: "interior-teal-living-room.jpg", alt: "Teal living room with a painted feature wall" },
 ];

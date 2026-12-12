@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { NAV } from "@/lib/site";
@@ -8,20 +7,18 @@ import { IconClose, IconMenu } from "./Icons";
 export default function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link href="/" aria-label="Paintocraft home" className="flex items-center">
-          <Image src="/images/logo.png" alt="Paintocraft" width={52} height={40} priority className="h-10 w-auto brightness-0" />
+    <header className="sticky top-0 z-40 border-b border-line backdrop-blur" style={{ background: "color-mix(in srgb, var(--page-bg) 90%, transparent)" }}>
+      <div className="wrap flex h-[68px] items-center justify-between">
+        <Link href="/" aria-label="Paintocraft home" className="font-serif text-[28px] leading-none tracking-tight">
+          Paintocraft
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="text-sm font-medium text-muted hover:text-ink">
+            <Link key={n.href} href={n.href} className="text-sm text-muted hover:text-ink">
               {n.label}
             </Link>
           ))}
-          <a href="/#book" className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-dark">
-            Book a free visit
-          </a>
+          <a href="/#book" className="btn btn-outline !px-5 !py-2.5 !text-sm">Book a free visit</a>
         </nav>
         <button
           type="button"
@@ -35,19 +32,17 @@ export default function Header() {
         </button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-white px-5 pb-5 md:hidden">
-          <ul className="flex flex-col">
+        <nav id="mobile-nav" aria-label="Mobile" className="wrap border-t border-line pb-6 md:hidden" style={{ background: "var(--page-bg)" }}>
+          <ul>
             {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-3.5 text-base font-medium">
+                <Link href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 font-serif text-2xl">
                   {n.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <a href="/#book" onClick={() => setOpen(false)} className="mt-4 block rounded-lg bg-accent px-5 py-3 text-center font-semibold text-white">
-            Book a free visit
-          </a>
+          <a href="/#book" onClick={() => setOpen(false)} className="btn btn-outline mt-5 w-full">Book a free visit</a>
         </nav>
       )}
     </header>

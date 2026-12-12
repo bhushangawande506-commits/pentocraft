@@ -1,15 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import BookingForm from "@/components/BookingForm";
-import { FEATURED, PROCESS, SERVICES, SITE, waLink } from "@/lib/site";
+import { ChapterTints, Reveal } from "@/components/Motion";
+import { colourOf, tint } from "@/lib/colours";
+import { FEATURED, MORE_WORK, PROCESS, SERVICES, SITE, waLink } from "@/lib/site";
 import { IconArrow, IconBrush, IconCalc, IconPalette, IconPhone, IconWhatsApp, IconWind } from "@/components/Icons";
-
-const Label = ({ children, dark }: { children: React.ReactNode; dark?: boolean }) => (
-  <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${dark ? "text-orange-400" : "text-accent"}`}>{children}</p>
-);
-
-const btnSolid = "inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-semibold text-white hover:bg-accent-dark";
-const btnOutline = "inline-flex items-center justify-center gap-2 rounded-lg border border-ink px-6 py-3.5 font-semibold text-ink hover:bg-ink hover:text-white";
 
 const TRUST = [
   { icon: IconBrush, text: "Asian Paints & Dulux experience" },
@@ -18,114 +13,175 @@ const TRUST = [
   { icon: IconPalette, text: "Expert colour advice" },
 ];
 
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-2 md:py-20">
-        <div>
-          <Label>House painting &amp; home improvement · Pune</Label>
-          <h1 className="mt-4 text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">The home of your dreams, painted right.</h1>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
+      {/* 2. Hero */}
+      <section className="wrap pb-10 pt-12 md:pb-16 md:pt-20">
+        <Reveal>
+          <p className="label">House painting &amp; home improvement · Pune</p>
+          <h1 className="h-xl mt-5 max-w-[15ch] md:max-w-[20ch]">
+            The home of your dreams, <em>painted right.</em>
+          </h1>
+        </Reveal>
+        <Reveal className="mt-8 flex flex-col gap-8 md:mt-12 md:flex-row md:items-end md:justify-between" delay={120}>
+          <p className="max-w-lg text-lg leading-relaxed text-muted">
             We manage your budget, measurements and process with precise tools, so your painting is swift, clean and hassle-free.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#book" className={btnSolid}>Book a free site visit</a>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className={btnOutline}>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a href="#book" className="btn btn-primary">Book a free site visit</a>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               <IconWhatsApp className="h-5 w-5" /> Chat on WhatsApp
             </a>
           </div>
-        </div>
-        <div className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-soft">
+        </Reveal>
+        <Reveal className="relative mt-10 md:mt-14" delay={200}>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-line sm:aspect-[16/9] md:aspect-[21/9]">
             <Image
-              src="/images/project-designer-wall-belcastel-keshavnagar.jpg"
-              alt="Blue designer stencil wall painted by Paintocraft in Keshavnagar, Pune"
+              src="/images/stock/hero-couple-colour-fan.webp"
+              alt="A couple comparing paint colour fans against a wall"
               fill
               priority
-              sizes="(min-width: 768px) 480px, 100vw"
-              className="object-cover"
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="object-cover object-[50%_30%]"
             />
           </div>
-          <div className="absolute -bottom-5 left-4 rounded-xl border border-line bg-white px-5 py-4 shadow-lg sm:-left-5">
-            <p className="font-display text-3xl font-bold text-ink">30+</p>
-            <p className="text-sm text-muted">years in the paint industry</p>
+          <div className="absolute bottom-0 left-0 bg-paper px-6 py-5">
+            <p className="font-serif text-5xl leading-none">30+</p>
+            <p className="mt-1 text-sm text-muted">years in the paint industry</p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Trust strip */}
-      <section className="bg-ink text-white" aria-label="Why choose us">
-        <ul className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Why choose us" className="border-y border-line">
+        <ul className="wrap grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST.map(({ icon: Icon, text }) => (
             <li key={text} className="flex items-start gap-3">
-              <Icon className="mt-0.5 h-6 w-6 shrink-0 text-orange-400" />
+              <Icon className="mt-0.5 h-5 w-5 shrink-0" />
               <span className="text-sm font-medium leading-snug">{text}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Services */}
-      <section id="services" className="bg-soft">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <Label>What we do</Label>
-          <h2 className="mt-3 max-w-2xl text-3xl font-bold sm:text-4xl">Everything your walls and ceilings need</h2>
-          <p className="mt-4 max-w-2xl text-muted">
-            From interiors and exteriors to designer wall finishes, we cover all your house painting needs from start to finish. Your vision, our expertise.
-          </p>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s, i) => (
-              <li key={s.title} className="rounded-2xl border border-line bg-white p-6">
-                <p className="font-display text-sm font-bold text-accent">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+      {/* 3. Colour chapters (featured projects) */}
+      <section id="projects" aria-labelledby="projects-h">
+        <div className="wrap flex flex-wrap items-end justify-between gap-4 pb-10 pt-16 md:pb-14 md:pt-24">
+          <Reveal>
+            <p className="label">Recent work</p>
+            <h2 id="projects-h" className="h-lg mt-4">Our recent <em>projects</em> in Pune</h2>
+          </Reveal>
+          <Link href="/projects" className="inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium">
+            See more projects <IconArrow className="h-4 w-4" />
+          </Link>
+        </div>
+        <ChapterTints>
+          {FEATURED.map((p, i) => {
+            const c = colourOf(p.file);
+            const flip = i % 2 === 1;
+            return (
+              <article key={p.file} data-tint={tint(c)} className="chapter py-12 md:py-20" style={{ ["--tint" as string]: tint(c) }}>
+                <div className="wrap grid items-center gap-8 md:grid-cols-12 md:gap-12">
+                  <Reveal className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-line">
+                      <Image src={`/images/${p.file}`} alt={p.alt} fill sizes="(min-width: 768px) 700px, 100vw" className="object-cover" />
+                    </div>
+                  </Reveal>
+                  <Reveal className={`md:col-span-5 ${flip ? "md:order-1" : ""}`} delay={150}>
+                    <div className="bg-white p-5 shadow-[0_18px_50px_-18px_rgba(20,20,20,0.28)] sm:p-6">
+                      <div className="h-32 rounded-[2px] md:h-44" style={{ background: c }} role="img" aria-label={`Colour swatch ${c}`} />
+                      <p className="label mt-5">{p.label}</p>
+                      <h3 className="mt-2 text-3xl leading-tight md:text-4xl">{p.title}</h3>
+                      <p className="mt-1 text-muted">{p.area}</p>
+                      <p className="mt-4 border-t border-line pt-3 font-mono text-sm tracking-wider text-label">{c}</p>
+                    </div>
+                  </Reveal>
+                </div>
+              </article>
+            );
+          })}
+        </ChapterTints>
+      </section>
+
+      {/* 4. More work */}
+      <section className="section" aria-labelledby="more-h">
+        <div className="wrap">
+          <Reveal>
+            <p className="label">Our interior painting projects</p>
+            <h2 id="more-h" className="h-lg mt-4">Interior designs <em>by Paintocraft</em></h2>
+          </Reveal>
+          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 md:mt-14">
+            {MORE_WORK.map((p, i) => (
+              <li key={p.file}>
+                <Reveal delay={i * 100}>
+                  <div className="relative aspect-square overflow-hidden rounded-[2px] bg-line">
+                    <Image src={`/images/${p.file}`} alt={p.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className="mt-4 flex items-center gap-3">
+                    <span className="h-5 w-5 shrink-0 rounded-[2px]" style={{ background: colourOf(p.file) }} aria-hidden />
+                    <p className="text-sm font-medium">{p.label}</p>
+                    <p className="ml-auto font-mono text-xs tracking-wider text-label">{colourOf(p.file)}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
-            <li className="flex items-center rounded-2xl bg-ink p-6 text-white">
-              <Link href="/services" className="inline-flex items-center gap-2 font-semibold hover:underline">
-                See all services <IconArrow className="h-5 w-5" />
-              </Link>
-            </li>
           </ul>
         </div>
       </section>
 
-      {/* Projects */}
-      <section id="projects" className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <Label>Recent work</Label>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Our recent projects in Pune</h2>
-          </div>
-          <Link href="/projects" className="inline-flex items-center gap-2 font-semibold text-accent hover:underline">
-            See more projects <IconArrow className="h-5 w-5" />
-          </Link>
+      {/* 5. Services */}
+      <section id="services" className="section border-t border-line" aria-labelledby="services-h">
+        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <p className="label">What we do</p>
+            <h2 id="services-h" className="h-lg mt-4">Everything your walls and <em>ceilings need</em></h2>
+            <p className="mt-5 max-w-md text-muted">
+              From interiors and exteriors to designer wall finishes, we cover all your house painting needs from start to finish. Your vision, our expertise.
+            </p>
+            <Link href="/services" className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium">
+              See all services <IconArrow className="h-4 w-4" />
+            </Link>
+            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[2px] bg-line lg:aspect-[4/5]">
+              <Image src="/images/stock/services-painter-pouring-paint.webp" alt="A painter pouring paint into a tray" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-[55%_50%]" />
+            </div>
+          </Reveal>
+          <ol className="lg:col-span-7">
+            {SERVICES.map((s, i) => (
+              <li key={s.title} className="border-t border-ink/70 py-7 first:border-t-0 first:pt-0 md:py-9 lg:first:pt-2">
+                <Reveal className="grid gap-3 md:grid-cols-[56px_1fr] md:gap-6">
+                  <p className="font-serif text-2xl text-label">{num(i)}</p>
+                  <div>
+                    <h3 className="text-3xl leading-tight md:text-4xl">{s.title}</h3>
+                    <p className="mt-3 max-w-xl leading-relaxed text-muted">{s.text}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURED.map((p) => (
-            <li key={p.src}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-soft">
-                <Image src={p.src} alt={`${p.title}, ${p.area}`} fill sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-              </div>
-              <h3 className="mt-4 text-lg font-semibold">{p.title}</h3>
-              <p className="text-sm text-muted">{p.area}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
-      {/* Process */}
-      <section id="process" className="bg-soft">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <Label>How we work</Label>
-          <h2 className="mt-3 max-w-2xl text-3xl font-bold sm:text-4xl">A clear 6-step process, from visit to handover</h2>
-          <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {/* 6. Process */}
+      <section id="process" className="on-dark section bg-ink text-paper" aria-labelledby="process-h">
+        <div className="wrap">
+          <Reveal>
+            <p className="label">How we work</p>
+            <h2 id="process-h" className="h-lg mt-4 max-w-3xl">A clear 6-step process, <em>from visit to handover</em></h2>
+          </Reveal>
+          <Reveal className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[2px] md:mt-14 md:aspect-[21/9]" delay={100}>
+            <Image src="/images/stock/process-painter-rolling-blue-wall.webp" alt="A painter rolling blue paint onto a wall" fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover object-[50%_45%]" />
+          </Reveal>
+          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 xl:grid-cols-6">
             {PROCESS.map((s, i) => (
-              <li key={s.title} className="border-t-2 border-ink pt-5">
-                <p className="font-display text-sm font-bold text-accent">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-xl font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+              <li key={s.title} className="border-t border-paper/40 pt-5">
+                <Reveal delay={(i % 3) * 80}>
+                  <p className="font-serif text-4xl leading-none">{num(i)}</p>
+                  <h3 className="mt-4 font-sans text-base font-semibold leading-snug" style={{ fontFamily: "var(--font-sans)" }}>{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-dark-muted">{s.text}</p>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -133,56 +189,69 @@ export default function Home() {
       </section>
 
       {/* About teaser */}
-      <section id="about" className="bg-ink text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-            <Image src="/images/exterior-painter-on-site.jpg" alt="A Paintocraft painter at work on a house exterior" fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />
-          </div>
-          <div>
-            <Label dark>About us</Label>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">30+ years of paint industry expertise</h2>
-            <p lang="hi" className="mt-4 text-xl font-semibold text-orange-300">अपने घर को सजाने का समय आ गया है!</p>
-            <p className="mt-4 leading-relaxed text-white/80">
+      <section id="about" className="section" aria-labelledby="about-h">
+        <div className="wrap grid items-center gap-10 md:grid-cols-2 md:gap-16">
+          <Reveal>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-line">
+              <Image src="/images/exterior-painter-on-site.jpg" alt="A Paintocraft painter at work on a house exterior" fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />
+            </div>
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="label">About us</p>
+            <h2 id="about-h" className="h-lg mt-4">30+ years of <em>paint industry expertise</em></h2>
+            <p lang="hi" className="mt-5 font-serif text-3xl italic leading-snug">अपने घर को सजाने का समय आ गया है!</p>
+            <p className="mt-5 max-w-lg leading-relaxed text-muted">
               With collaborations with industry leaders such as Asian Paints and Dulux (AkzoNobel), we simplify your painting journey. We manage budget, measurements and process with modern tools and give you a precise estimate in Excel. Our mechanized process keeps painting swift and hassle-free.
             </p>
-            <Link href="/about" className="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3.5 font-semibold text-ink hover:bg-soft">
-              Read our story <IconArrow className="h-5 w-5" />
-            </Link>
-          </div>
+            <Link href="/about" className="btn btn-outline mt-7">Read our story <IconArrow className="h-4 w-4" /></Link>
+          </Reveal>
         </div>
       </section>
 
       {/* Reviews */}
-      <section id="reviews" className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-        <Label>Client reviews</Label>
-        <h2 className="mt-3 text-3xl font-bold sm:text-4xl">What our clients have to say about us</h2>
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
-          {[1, 2, 3].map((n) => (
-            <li key={n} className="rounded-2xl border border-dashed border-line bg-soft p-6">
-              <p className="font-semibold">[CLIENT REVIEW]</p>
-              <p className="mt-2 text-sm text-muted">Placeholder. A real review from a Paintocraft client will go here.</p>
-              <p className="mt-4 text-sm font-medium text-muted">[CLIENT NAME], [AREA]</p>
-            </li>
-          ))}
-        </ul>
+      <section id="reviews" className="section border-t border-line" aria-labelledby="reviews-h">
+        <div className="wrap">
+          <Reveal>
+            <p className="label">Client reviews</p>
+            <h2 id="reviews-h" className="h-lg mt-4 max-w-3xl">What our clients have <em>to say about us</em></h2>
+          </Reveal>
+          <ul className="mt-10 grid gap-8 md:mt-14 md:grid-cols-3">
+            {[1, 2, 3].map((n) => (
+              <li key={n} className="border-t border-ink/70 pt-5">
+                <p className="font-serif text-3xl">[CLIENT REVIEW]</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">Placeholder. A real review from a Paintocraft client will go here.</p>
+                <p className="mt-5 text-sm font-medium text-label">[CLIENT NAME], [AREA]</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* Booking */}
-      <section id="book" className="bg-soft">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:py-24 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <Label>Book a visit</Label>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Book your free site visit</h2>
-            <p className="mt-4 text-muted">
+      {/* 7. Booking */}
+      <section id="book" className="section border-t border-line" aria-labelledby="book-h">
+        <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <p className="label">Book a visit</p>
+            <h2 id="book-h" className="h-lg mt-4">Book your <em>free site visit</em></h2>
+            <p className="mt-5 max-w-md text-muted">
               Tell us about your home. We will message you on WhatsApp to fix a time for the visit and the exact estimate.
             </p>
-            <a href={`tel:${SITE.phoneTel}`} className="mt-6 inline-flex items-center gap-2 font-semibold hover:text-accent">
-              <IconPhone className="h-5 w-5" /> {SITE.phoneDisplay}
-            </a>
-          </div>
-          <div className="rounded-2xl border border-line bg-white p-6 sm:p-8 lg:col-span-3">
+            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[2px] bg-line">
+              <Image src="/images/stock/booking-couple-relaxing-at-home.webp" alt="A couple relaxing at home while a wall is being painted" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover object-[50%_60%]" />
+            </div>
+            <ul className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+              <li>
+                <a href={`tel:${SITE.phoneTel}`} className="inline-flex items-center gap-2 font-medium"><IconPhone className="h-4 w-4" /> {SITE.phoneDisplay}</a>
+              </li>
+              <li>
+                <a href={waLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-medium"><IconWhatsApp className="h-4 w-4" /> Chat on WhatsApp</a>
+              </li>
+              <li className="text-muted">Service area: Pune</li>
+            </ul>
+          </Reveal>
+          <Reveal delay={120} className="lg:pt-24">
             <BookingForm />
-          </div>
+          </Reveal>
         </div>
       </section>
     </>
