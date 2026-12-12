@@ -15,34 +15,49 @@ export default function Home() {
   return (
     <>
       {/* 2. Hero */}
-      <section className="wrap pb-10 pt-12 md:pb-16 md:pt-20">
-        <Reveal>
-          <p className="label">House painting &amp; home improvement · Pune</p>
-          <h1 className="h-xl mt-5 max-w-[15ch] md:max-w-[20ch]">
+      <section
+        id="hero"
+        className="wrap pb-10 pt-12 md:pb-16 md:pt-20 max-md:relative max-md:isolate max-md:flex max-md:h-[max(100svh,640px)] max-md:flex-col max-md:justify-end max-md:overflow-hidden max-md:!pb-0 max-md:!pt-0"
+      >
+        <Reveal className="relative z-10">
+          <div className="max-md:flex max-md:items-start max-md:justify-between max-md:gap-4 md:block">
+            <p className="label max-md:!text-xs max-md:!text-[#E8E4DC]">House painting &amp; home improvement · Pune</p>
+            <p className="shrink-0 text-right leading-none md:hidden">
+              <span className="block font-serif text-[22px] text-paper">30+</span>
+              <span className="mt-1 block max-w-[8.5rem] text-[11px] leading-tight text-[#E8E4DC]">years in the paint industry</span>
+            </p>
+          </div>
+          <h1 className="h-xl mt-5 max-w-[15ch] md:max-w-[20ch] max-md:!text-[50px] max-md:!text-paper">
             The home of your dreams, <em>painted right.</em>
           </h1>
         </Reveal>
-        <Reveal className="mt-8 flex flex-col gap-8 md:mt-12 md:flex-row md:items-end md:justify-between" delay={120}>
-          <p className="max-w-lg text-lg leading-relaxed text-muted">
+        <Reveal className="relative z-10 mt-8 flex flex-col gap-8 md:mt-12 md:flex-row md:items-end md:justify-between max-md:mb-16 max-md:mt-4 max-md:gap-5" delay={120}>
+          <p className="max-w-lg text-lg leading-relaxed text-muted max-md:!text-[15px] max-md:!text-[#E8E4DC]">
             We manage your budget, measurements and process with precise tools, so your painting is swift, clean and hassle-free.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="btn btn-primary">Book a free site visit</Link>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-              <IconWhatsApp className="h-5 w-5" /> Chat on WhatsApp
+          <div className="flex flex-row gap-3">
+            <Link href="/contact" className="btn btn-primary max-md:h-[52px] max-md:flex-1 max-md:!border-paper max-md:!bg-paper max-md:!py-0 max-md:!text-ink">Book a free site visit</Link>
+            <a
+              href={waLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="btn btn-outline max-md:size-[52px] max-md:shrink-0 max-md:!border-paper max-md:!p-0 max-md:!text-paper max-md:hover:!bg-transparent"
+            >
+              <IconWhatsApp className="h-5 w-5 max-md:h-6 max-md:w-6" /> <span className="max-md:sr-only">Chat on WhatsApp</span>
             </a>
           </div>
         </Reveal>
-        <Reveal className="relative mt-10 md:mt-14" delay={200}>
+        <Reveal className="relative mt-10 md:mt-14 max-md:absolute max-md:inset-0 max-md:mt-0 max-md:![transform:none] max-md:!opacity-100 max-md:![transition:none]" delay={200}>
           <HeroSlideshow
-            frameClass="aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9]"
+            frameClass="aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9] max-md:!absolute max-md:inset-0 max-md:!aspect-auto"
             slides={[
               { src: "/images/stock/process-painter-rolling-blue-wall.webp", alt: "A painter rolling blue paint onto a wall", position: "object-[50%_45%]" },
               { src: "/images/stock/about-colourful-brushes-and-paint.webp", alt: "Close-up of paint brushes in colourful paint", position: "object-[50%_50%]" },
               { src: `/images/${FEATURED[0].file}`, alt: FEATURED[0].alt, position: "object-[50%_50%]", caption: { title: FEATURED[0].title, area: FEATURED[0].area } },
             ]}
           />
-          <div className="absolute bottom-0 left-0 bg-paper px-6 py-5">
+          <div className="absolute bottom-0 left-0 bg-paper px-6 py-5 max-md:hidden">
             <p className="font-serif text-5xl leading-none">30+</p>
             <p className="mt-1 text-sm text-muted">years in the paint industry</p>
           </div>

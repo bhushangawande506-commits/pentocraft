@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
 import { IconClose, IconMenu } from "./Icons";
@@ -8,6 +9,18 @@ import { IconClose, IconMenu } from "./Icons";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
+  const isHome = usePathname() === "/";
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!isHome) return;
+    const on = () => setScrolled(window.scrollY > 60);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [isHome]);
+  // On the Home page, below 768px, the header floats transparent over the hero until the page scrolls.
+  const overHero = isHome && !scrolled && !open;
+  const desktopBg = "color-mix(in srgb, var(--page-bg) 90%, transparent)";
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
@@ -15,10 +28,13 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
   return (
-    <header className="sticky top-0 z-40 border-b border-line backdrop-blur" style={{ background: "color-mix(in srgb, var(--page-bg) 90%, transparent)" }}>
+    <header
+      className={`top-0 z-40 border-b transition-[background-color,border-color,color] duration-200 bg-[var(--hb-m)] md:bg-[var(--hb-d)] ${isHome ? "max-md:fixed max-md:inset-x-0 md:sticky" : "sticky"} ${overHero ? "max-md:border-transparent max-md:text-paper md:border-line md:backdrop-blur" : "border-line backdrop-blur"}`}
+      style={{ "--hb-d": desktopBg, "--hb-m": overHero ? "transparent" : isHome ? "#FAF8F4" : desktopBg } as React.CSSProperties}
+    >
       <div className="wrap flex h-[68px] items-center justify-between">
         <Link href="/" aria-label="Paintocraft home" className="flex items-center gap-3">
-          <Image src="/images/logo.png" alt="" width={51} height={40} priority className="h-10 w-auto brightness-0" />
+          <Image src="/images/logo.png" alt="" width={51} height={40} priority className={`h-10 w-auto transition-[filter] duration-200 ${overHero ? "max-md:brightness-100 md:brightness-0" : "brightness-0"}`} />
           <span className="font-serif text-[28px] leading-none tracking-tight">Paintocraft</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">

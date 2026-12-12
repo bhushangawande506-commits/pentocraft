@@ -90,16 +90,20 @@ export default function HeroSlideshow({ slides, frameClass }: { slides: Slide[];
         );
       })}
 
+      {/* Mobile only: two flat dark layers (full overlay + bottom panel) */}
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[rgba(20,20,20,0.55)] md:hidden" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[56%] bg-[rgba(20,20,20,0.55)] md:hidden" aria-hidden="true" />
+
       {!reduced && slides.length > 1 && (
         <>
           <p
-            className="absolute left-0 top-0 z-10 bg-paper px-3 py-1.5 text-xs text-muted transition-opacity"
+            className="absolute left-0 top-0 z-10 bg-paper px-3 py-1.5 text-xs text-muted transition-opacity max-md:left-5 max-md:top-[84px] max-md:bg-transparent max-md:p-0 max-md:text-paper"
             style={{ opacity: caption ? 1 : 0, transitionDuration: `${FADE}ms` }}
             aria-hidden={!caption}
           >
             {caption ? `${caption.title}, ${caption.area}` : "\u00a0"}
           </p>
-          <div className="absolute bottom-0 right-0 z-10 bg-paper px-3 py-1.5">
+          <div className="absolute bottom-0 right-0 z-10 bg-paper px-3 py-1.5 max-md:bottom-7 max-md:left-5 max-md:right-auto max-md:bg-transparent max-md:p-0">
             <div className="flex" role="group" aria-label="Choose slide">
             {slides.map((_, i) => (
               <button
@@ -108,9 +112,9 @@ export default function HeroSlideshow({ slides, frameClass }: { slides: Slide[];
                 onClick={() => show(i)}
                 aria-label={`Show slide ${i + 1} of ${slides.length}`}
                 aria-current={i === active ? "true" : undefined}
-                className="group flex h-6 w-9 items-center justify-center"
+                className="group flex h-6 w-9 items-center justify-center max-md:justify-start"
               >
-                <span className={`block h-[2px] w-7 transition-colors ${i === active ? "bg-ink" : "bg-ink/30 group-hover:bg-ink/60"}`} />
+                <span className={`block h-[2px] w-7 transition-colors ${i === active ? "bg-ink max-md:!bg-paper" : "bg-ink/30 group-hover:bg-ink/60 max-md:!bg-paper/40"}`} />
               </button>
             ))}
             </div>
