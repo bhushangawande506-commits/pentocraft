@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter_Tight, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import HideOnHome from "@/components/pc/HideOnHome";
+import SmoothScroll from "@/components/pc/SmoothScroll";
 import { SITE } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600"], display: "swap" });
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", weight: ["400", "500", "600"], display: "swap" });
 const instrument = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument", weight: "400", style: ["normal", "italic"], display: "swap" });
 
 export const metadata: Metadata = {
@@ -36,15 +38,16 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${instrument.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${interTight.variable} ${instrument.variable}`}>
       <body>
         <Script id="js-flag" strategy="beforeInteractive">{"document.documentElement.dataset.js=1"}</Script>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2">
           Skip to content
         </a>
-        <Header />
+        <SmoothScroll />
+        <HideOnHome><Header /></HideOnHome>
         <main id="main">{children}</main>
-        <Footer />
+        <HideOnHome><Footer /></HideOnHome>
         <WhatsAppFloat />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
