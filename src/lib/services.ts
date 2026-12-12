@@ -32,7 +32,7 @@ export const SERVICE_DETAILS = [
     id: "exterior-painting",
     title: "Exterior painting",
     paragraphs: [
-      "We provide top-notch exterior painting services that protect and elevate the appearance of your home or building. Using durable, weather-resistant paints, our experienced team ensures long-lasting finishes that can withstand the elements while enhancing kerb appeal.",
+      "We provide top-notch exterior painting services that protect and elevate the appearance of your home or building. Using durable, weather-resistant paints, our experienced team ensures long-lasting finishes that can withstand the elements while enhancing curb appeal.",
     ],
     extra: {
       heading: "Transformative Painting Experience with Paintocraft",

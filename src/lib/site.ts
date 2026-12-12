@@ -31,7 +31,7 @@ export const SERVICES = [
   },
   {
     title: "Exterior painting",
-    text: "Exterior painting that protects and lifts the look of your home or building. We use durable, weather-resistant paints, and our experienced team delivers finishes that last and improve your kerb appeal.",
+    text: "Exterior painting that protects and lifts the look of your home or building. We use durable, weather-resistant paints, and our experienced team delivers finishes that last and improve your curb appeal.",
   },
   {
     title: "Designer walls",

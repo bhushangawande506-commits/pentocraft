@@ -32,7 +32,7 @@ export default function AboutPage() {
           </Reveal>
           <Reveal className="md:col-span-5" delay={140}>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-line">
-              <Image src="/images/stock/services-painter-pouring-paint.webp" alt="A painter pouring paint into a tray" fill priority sizes="(min-width: 768px) 440px, 100vw" className="object-cover object-[55%_50%]" />
+              <Image src="/images/stock/about-painter-roller-yellow-wall.webp" alt="A smiling painter holding a paint roller in front of a yellow wall" fill priority sizes="(min-width: 768px) 440px, 100vw" className="object-cover object-[30%_50%]" />
               <div className="absolute bottom-0 left-0 bg-paper px-6 py-5">
                 <p className="font-serif text-5xl leading-none">30+</p>
                 <p className="mt-1 text-sm text-muted">years in the paint industry</p>
@@ -45,7 +45,7 @@ export default function AboutPage() {
       {/* Photo band */}
       <section className="wrap" aria-label="Photo">
         <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-line md:aspect-[21/9]">
-          <Image src="/images/stock/booking-couple-relaxing-at-home.webp" alt="A couple relaxing at home while a wall is being painted" fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover object-[50%_65%]" />
+          <Image src="/images/stock/about-colourful-brushes-and-paint.webp" alt="Close-up of paint brushes in colourful paint" fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover object-[50%_50%]" />
         </Reveal>
       </section>
 
@@ -94,7 +94,7 @@ export default function AboutPage() {
             <h2 id="cta-h" className="h-lg mt-4">Book your <em>free site visit</em></h2>
           </Reveal>
           <Reveal className="flex flex-col gap-3 sm:flex-row" delay={120}>
-            <Link href="/#book" className="btn btn-primary">Book a free site visit</Link>
+            <Link href="/contact" className="btn btn-primary">Book a free site visit</Link>
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               <IconWhatsApp className="h-5 w-5" /> Chat on WhatsApp
             </a>

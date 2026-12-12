@@ -19,6 +19,6 @@ Not changed: colour/color and personalised/personalized spelling variants (not m
 - "mechanized" -> "mechanised" (trust strip, process step "Sanding & putty", About teaser)
 - "personalized" -> "personalised" (Designer walls)
 - "specialize" -> "specialise" (Waterproofing)
-- "curb appeal" -> "kerb appeal" (Exterior painting, Home and Services)
+- "curb appeal" is kept as is (briefly changed to "kerb", then reverted at the client request)
 
 docs/content.md still has the original (American) spellings as the source record.

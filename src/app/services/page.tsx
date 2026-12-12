@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ChapterTints, Reveal } from "@/components/Motion";
 import { colourOf, tint } from "@/lib/colours";
 import { SERVICES_CONTACT, SERVICES_INTRO, SERVICE_DETAILS } from "@/lib/services";
@@ -109,7 +110,7 @@ export default function ServicesPage() {
             <p className="mt-5 max-w-2xl leading-relaxed text-dark-muted">{SERVICES_CONTACT}</p>
           </Reveal>
           <Reveal className="flex flex-col gap-3 sm:flex-row md:col-span-4 md:justify-end" delay={120}>
-            <a href="/#book" className="btn bg-paper text-ink hover:bg-white">Book a free site visit</a>
+            <Link href="/contact" className="btn bg-paper text-ink hover:bg-white">Book a free site visit</Link>
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               <IconWhatsApp className="h-5 w-5" /> Chat on WhatsApp
             </a>

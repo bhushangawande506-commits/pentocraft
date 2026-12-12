@@ -26,7 +26,7 @@ export default function Home() {
             We manage your budget, measurements and process with precise tools, so your painting is swift, clean and hassle-free.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a href="#book" className="btn btn-primary">Book a free site visit</a>
+            <Link href="/contact" className="btn btn-primary">Book a free site visit</Link>
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               <IconWhatsApp className="h-5 w-5" /> Chat on WhatsApp
             </a>

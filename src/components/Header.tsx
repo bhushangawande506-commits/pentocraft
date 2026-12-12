@@ -20,7 +20,7 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
-          <a href="/#book" className="btn btn-outline !px-5 !py-2.5 !text-sm">Book a free visit</a>
+          <Link href="/contact" className="btn btn-outline !px-5 !py-2.5 !text-sm">Book a free visit</Link>
         </nav>
         <button
           type="button"
@@ -44,7 +44,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a href="/#book" onClick={() => setOpen(false)} className="btn btn-outline mt-5 w-full">Book a free visit</a>
+          <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-outline mt-5 w-full">Book a free visit</Link>
         </nav>
       )}
     </header>

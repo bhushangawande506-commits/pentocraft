@@ -10,3 +10,5 @@
 - Final confirmation of phone, address, service area and business hours.
 - Licence check for the SM... stock photos (SM304350, SM675544, SM705464, SM705432) used on the Home page. Confirm we hold a licence that covers website use. The originals are in public/images for pentocraft/ (not committed to git).
 - Names and areas for gallery photos that have none (geometric colour wall, orange stripes, teal living room), so the "More work" grid can show them.
+- Founder photo and a short intro text from Vyomesh. Not shown anywhere on the site until supplied.
+- Business address and map location for the Contact page (the old site had none either).
