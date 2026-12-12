@@ -47,8 +47,7 @@ Pages on the current site: Home, Services, Projects, Blog (the blog page has no 
 - Hindi tagline: "अपने घर को सजाने का समय आ गया है! हमारी पेंटिंग और होम डेकोर सेवा से अपने ख्वाबों को हकीकत में बदलें"
 ### Exterior painting
 - Heading: Transformative Painting Experience with Paintocraft
-- Text: Paintocraft offers a methodical exterior painting process that starts with a comprehensive consultation and surface examination. In order
- [pasted text was cut off here; the original continues: "...guarantees the improved durability and appearance of the home."]
+- Text: Paintocraft offers a methodical exterior painting process that starts with a comprehensive consultation and surface examination. In order to fix flaws, surface preparation entails deft sanding and careful putty application. A high-quality primer is used to provide perfect adherence and a level surface. To add color and protection, Selection of unique paint palette is done by color consultant. A striking makeover is achieved through meticulous painting and attention to detail. A thorough quality assessment marks the end of the procedure and guarantees the improved durability and appearance of the home.
 - Process steps: Consultation & surface check → Sanding & putty → Primer → Colour consultation → Painting → Quality check
 ### Interior painting
 - Heading: Hassle free painting!
