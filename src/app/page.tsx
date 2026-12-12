@@ -199,7 +199,7 @@ export default function Home() {
           <Reveal delay={120}>
             <p className="label">About us</p>
             <h2 id="about-h" className="h-lg mt-4">30+ years of <em>paint industry expertise</em></h2>
-            <p lang="hi" className="mt-5 font-serif text-3xl italic leading-snug">अपने घर को सजाने का समय आ गया है!</p>
+            <p lang="hi" className="mt-5 font-serif text-3xl leading-snug">अपने घर को सजाने का समय आ गया है!</p>
             <p className="mt-5 max-w-lg leading-relaxed text-muted">
               With collaborations with industry leaders such as Asian Paints and Dulux (AkzoNobel), we simplify your painting journey. We manage budget, measurements and process with modern tools and give you a precise estimate in Excel. Our mechanized process keeps painting swift and hassle-free.
             </p>

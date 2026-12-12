@@ -32,6 +32,7 @@ export default function ServicesPage() {
           const flip = i % 2 === 1;
           const small = "small" in s ? s.small : undefined;
           const extra = "extra" in s ? s.extra : undefined;
+          const secondary = "secondary" in s ? s.secondary : undefined;
           return (
             <section
               key={s.id}
@@ -66,6 +67,11 @@ export default function ServicesPage() {
                     <div className="mt-10 max-w-xl border-t border-ink/30 pt-6">
                       <h3 className="text-3xl md:text-4xl">{extra.heading}</h3>
                       <p className="mt-4 leading-relaxed text-muted">{extra.text}</p>
+                    </div>
+                  )}
+                  {secondary && (
+                    <div className="relative mt-8 aspect-[16/9] max-w-xl overflow-hidden rounded-[2px] bg-line">
+                      <Image src={`/images/${secondary.file}`} alt={secondary.alt} fill sizes="(min-width: 768px) 580px, 100vw" className="object-cover" />
                     </div>
                   )}
                 </Reveal>

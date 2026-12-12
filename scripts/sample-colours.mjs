@@ -17,17 +17,35 @@ const photos = {
   "interior-teal-living-room.jpg": [0.78, 0.2, 0.2, 0.35],
   // Services page
   "interior-green-bedroom.jpg": [0.35, 0.3, 0.6, 0.2],
-  "exterior-painter-on-site.jpg": [0.05, 0.1, 0.35, 0.3],
+  "exterior-pink-maroon-house.jpg": [0.25, 0.1, 0.5, 0.6, "vivid"],
   "designer-wall-spiral-texture.jpg": [0.05, 0.05, 0.5, 0.6],
   "service-waterproofing-terrace.jpg": [0.0, 0.75, 1, 0.25],
   "ceiling-led-layered-fan.jpg": [0.0, 0.0, 0.3, 0.5],
+  "exterior-painter-on-site.jpg": [0.05, 0.1, 0.35, 0.3],
+  // Projects gallery (default: whole photo, favouring the most saturated large colour)
+  "designer-wall-blue-stencil.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "designer-wall-grey-stencil-headboard.jpg": [0.1, 0.25, 0.7, 0.35],
+  "designer-wall-butterflies-white.jpg": [0.4, 0.2, 0.4, 0.5],
+  "designer-wall-butterflies-blue.jpg": [0.1, 0.05, 0.6, 0.5, "vivid"],
+  "designer-wall-stone-texture.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "interior-lime-accent-wall.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "interior-blue-living-room.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "interior-door-and-wall.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "interior-wood-panelled-bedroom-1.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "interior-wood-panelled-bedroom-2.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "exterior-glass-brick-building.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "exterior-brick-texture.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "ceiling-red-triangle.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
+  "ceiling-led-panel.jpg": [0.1, 0.1, 0.8, 0.8, "vivid"],
 };
 
 const hex = (r, g, b) => "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
 const out = {};
+const dims = {};
 for (const [file, [x, y, w, h, mode]] of Object.entries(photos)) {
   const img = sharp("public/images/" + file);
   const { width, height } = await img.metadata();
+  dims[file] = { w: width, h: height };
   const { data } = await img
     .extract({ left: Math.round(x * width), top: Math.round(y * height), width: Math.round(w * width), height: Math.round(h * height) })
     .resize(64, 64, { fit: "fill" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -47,4 +65,5 @@ for (const [file, [x, y, w, h, mode]] of Object.entries(photos)) {
   out[file] = overrides[file] ?? sampled;
   console.log(file, out[file], overrides[file] ? `(override; sampled ${sampled})` : "");
 }
+writeFileSync("src/lib/photo-dims.json", JSON.stringify(dims, null, 2) + "\n");
 writeFileSync("src/lib/colours.json", JSON.stringify(out, null, 2) + "\n");
