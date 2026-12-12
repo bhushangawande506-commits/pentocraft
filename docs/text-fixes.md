@@ -1,24 +1,48 @@
-# Text fixes (grammar, spelling, capitalisation only)
+# Text changes and text audit
 
-Applied on the site in src/lib/services.ts. docs/content.md is kept as the original record and is not edited.
+`docs/content.md` is the untouched source record (exactly as supplied). Every change made to it on the site is listed here.
 
-1. "With 30+ years experience in paint" -> "With 30+ years of experience in paint" (missing "of")
-2. "Hassle free painting!" -> "Hassle-free painting!" (hyphen)
-3. "Hassle free painting, less dust and smooth operation" -> "Hassle-free painting, ..." (hyphen)
-4. "Get exact quotation and estimate before painting" -> "Get an exact quotation and estimate before painting" (missing article)
-5. "POP False ceiling" -> "POP false ceiling" (capital F mid-phrase)
-6. "...caters exclusively to your aesthetic preference" -> "...aesthetic preference?" (question had no question mark)
-7. "To add color and protection, Selection of unique paint palette is done by color consultant." -> "..., selection of a unique paint palette is done by a color consultant." (capital S mid-sentence, two missing articles)
+## 1. Grammar, spelling and capitalisation fixes (nothing reworded)
 
-Not changed: colour/color and personalised/personalized spelling variants (not mistakes, but the site mixes them).
-8. About page: "Our mechanized process ensure swift and hassle-free painting" -> "Our mechanised process ensures swift and hassle-free painting" (verb agreement; British spelling)
+Applied in `src/lib/services.ts` and `src/lib/site.ts`.
 
-## Spelling consistency (British / Indian spelling in all visible text)
+1. "With 30+ years experience in paint" -> "With 30+ years **of** experience in paint" (missing "of")
+2. "Hassle free painting!" -> "Hassle**-**free painting!" (hyphen)
+3. "Hassle free painting, less dust and smooth operation" -> "Hassle**-**free painting, ..." (hyphen)
+4. "Get exact quotation and estimate before painting" -> "Get **an** exact quotation and estimate before painting" (missing article)
+5. "POP False ceiling" -> "POP **f**alse ceiling" (capital F mid-phrase)
+6. "...caters exclusively to your aesthetic preference" -> "...aesthetic preference**?**" (question had no question mark)
+7. "To add color and protection, Selection of unique paint palette is done by color consultant." -> "To add colour and protection, **s**election of **a** unique paint palette is done by **a** colour consultant." (capital S mid-sentence, two missing articles)
+8. About: "Our mechanized process ensure swift and hassle-free painting" -> "Our mechanised process ensures swift and hassle-free painting" (verb agreement)
 
-- "color" -> "colour" (also "colors" -> "colours" in the About text; Expert colour consultancy; add colour and protection; a colour consultant)
-- "mechanized" -> "mechanised" (trust strip, process step "Sanding & putty", About teaser)
-- "personalized" -> "personalised" (Designer walls)
-- "specialize" -> "specialise" (Waterproofing)
-- "curb appeal" is kept as is (briefly changed to "kerb", then reverted at the client request)
+## 2. British / Indian spelling in all visible text
 
-docs/content.md still has the original (American) spellings as the source record.
+- color -> colour, colors -> colours
+- mechanized -> mechanised
+- personalized -> personalised
+- specialize -> specialise
+- "curb appeal" is kept as is (briefly changed to "kerb", reverted at the client's request)
+
+## 3. Rewrites required by the content rules
+
+- Third person -> first person on the Services page and the Exterior process text: "Paintocraft offers / provides / specializes / ensures" -> "We offer / provide / specialise / ensure"; "their skilled painters / experienced team / expert team" -> "our ...".
+- Cut-off sentences on the old site are **left out, not completed**: the end of the Exterior painting services paragraph ("Whether you're looking to refresh your façade...") and the end of the Waterproofing paragraph ("Whether it's your roof, basement, or exterior walls,").
+- The About text is split into its three natural paragraphs. No wording changed beyond items 1-2 above.
+- Hindi line and tagline are used verbatim.
+
+## 4. Text written for the site (not verbatim from content.md) - please confirm
+
+Nothing below contains a number, price, review or claim that is not in `content.md`, but this wording is ours and needs your sign-off.
+
+- **Home hero intro:** "We manage your budget, measurements and process with precise tools, so your painting is swift, clean and hassle-free." (condensed from the About text)
+- **Home services intro and the five short service blurbs** on the Home page: condensed from the Services text. The False ceiling & POP blurb uses only the phrases "POP false ceiling", "wood effect POP", "stencil artwork" and "wood polish" from the source.
+- **The six process step descriptions** (Home and About). The step *names* come from `content.md`; the one-line descriptions are ours, based on the Exterior process paragraph and the Interior points.
+- **Home About teaser:** condensed from the About text.
+- **Trust strip wording** (from your brief): Asian Paints & Dulux experience / Exact quotation in Excel / Less dust and mess, with our mechanised process / Expert colour advice.
+- **Footer line:** "House painting and home improvement in Pune, backed by 30+ years in the paint industry."
+- **Headings and links:** "Everything your walls and ceilings need", "Our recent projects in Pune", "A clear 6-step process, from visit to handover", "Book your free site visit", "See all services", "See more projects", "Read our story", and the section labels from your brief.
+- **Booking text:** "Tell us about your home. We will message you on WhatsApp to fix a time for the visit and the exact estimate." plus the form labels, the phone error message, "Send on WhatsApp", the privacy line, and the WhatsApp message template ("Hello Paintocraft, I'd like to book a free site visit.").
+- **Reviews:** three `[CLIENT REVIEW]` placeholders. No reviews exist.
+- **404 page:** "404", "Page not found", "Back to home".
+- **Gallery:** filter labels (All / Interior / Exterior / Designer wall / Ceiling) and the category on each card. Only three photos have a title and area, taken from the old site. Colour hex codes are sampled from the photos.
+- **Hidden text:** image alt text, ARIA labels, the skip link and every page's meta description (built only from facts in `content.md`).

@@ -1,17 +1,24 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
 import { IconClose, IconMenu } from "./Icons";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
   return (
     <header className="sticky top-0 z-40 border-b border-line backdrop-blur" style={{ background: "color-mix(in srgb, var(--page-bg) 90%, transparent)" }}>
       <div className="wrap flex h-[68px] items-center justify-between">
         <Link href="/" aria-label="Paintocraft home" className="flex items-center gap-3">
-          <Image src="/images/logo.png" alt="" width={372} height={290} priority className="h-10 w-auto brightness-0" />
+          <Image src="/images/logo.png" alt="" width={51} height={40} priority className="h-10 w-auto brightness-0" />
           <span className="font-serif text-[28px] leading-none tracking-tight">Paintocraft</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
@@ -24,6 +31,7 @@ export default function Header() {
         </nav>
         <button
           type="button"
+          ref={btn}
           className="-mr-2 p-2 md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}

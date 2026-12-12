@@ -21,10 +21,12 @@ export const viewport: Viewport = { themeColor: "#faf8f4" };
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "HousePainter",
+  "@type": ["HousePainter", "LocalBusiness"],
   name: "Paintocraft",
   url: SITE.url,
+  "@id": `${SITE.url}/#business`,
   telephone: SITE.phoneTel,
+  contactPoint: { "@type": "ContactPoint", telephone: SITE.phoneTel, contactType: "customer service", areaServed: "IN", availableLanguage: ["English", "Hindi"] },
   image: `${SITE.url}/images/project-designer-wall-belcastel-keshavnagar.jpg`,
   description: "House painting and home improvement in Pune.",
   address: { "@type": "PostalAddress", addressLocality: "Pune", addressRegion: "Maharashtra", addressCountry: "IN" },

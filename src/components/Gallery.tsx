@@ -71,7 +71,6 @@ export default function Gallery() {
                 <button
                   type="button"
                   className="group block w-full text-left"
-                  aria-label={`View larger: ${p.alt}`}
                   onClick={(e) => { lastFocus.current = e.currentTarget; setOpen(i); }}
                   onMouseEnter={() => setPageTint(c)}
                   onMouseLeave={() => setPageTint(null)}
