@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import BookingForm from "@/components/BookingForm";
+import HeroSlideshow from "@/components/HeroSlideshow";
 import { ChapterTints, Reveal } from "@/components/Motion";
 import { colourOf, tint } from "@/lib/colours";
 import { FEATURED, MORE_WORK, PROCESS, SERVICES, SITE, TRUST_POINTS, waLink } from "@/lib/site";
@@ -33,16 +34,14 @@ export default function Home() {
           </div>
         </Reveal>
         <Reveal className="relative mt-10 md:mt-14" delay={200}>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-line sm:aspect-[16/9] md:aspect-[21/9]">
-            <Image
-              src="/images/stock/hero-couple-colour-fan.webp"
-              alt="A couple comparing paint colour fans against a wall"
-              fill
-              priority
-              sizes="(min-width: 1280px) 1200px, 100vw"
-              className="object-cover object-[50%_30%]"
-            />
-          </div>
+          <HeroSlideshow
+            frameClass="aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9]"
+            slides={[
+              { src: "/images/stock/process-painter-rolling-blue-wall.webp", alt: "A painter rolling blue paint onto a wall", position: "object-[50%_45%]" },
+              { src: "/images/stock/about-colourful-brushes-and-paint.webp", alt: "Close-up of paint brushes in colourful paint", position: "object-[50%_50%]" },
+              { src: `/images/${FEATURED[0].file}`, alt: FEATURED[0].alt, position: "object-[50%_50%]", caption: { title: FEATURED[0].title, area: FEATURED[0].area } },
+            ]}
+          />
           <div className="absolute bottom-0 left-0 bg-paper px-6 py-5">
             <p className="font-serif text-5xl leading-none">30+</p>
             <p className="mt-1 text-sm text-muted">years in the paint industry</p>
@@ -170,7 +169,7 @@ export default function Home() {
             <h2 id="process-h" className="h-lg mt-4 max-w-3xl">A clear 6-step process, <em>from visit to handover</em></h2>
           </Reveal>
           <Reveal className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[2px] md:mt-14 md:aspect-[21/9]" delay={100}>
-            <Image src="/images/stock/process-painter-rolling-blue-wall.webp" alt="A painter rolling blue paint onto a wall" fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover object-[50%_45%]" />
+            <Image src="/images/stock/hero-couple-colour-fan.webp" alt="A couple comparing paint colour fans against a wall" fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover object-[50%_30%]" />
           </Reveal>
           <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 xl:grid-cols-6">
             {PROCESS.map((s, i) => (
