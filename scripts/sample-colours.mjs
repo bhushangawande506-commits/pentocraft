@@ -3,7 +3,10 @@
 // so floors, ceilings and furniture don't skew the result.
 // Run: node scripts/sample-colours.mjs   -> writes src/lib/colours.json
 import sharp from "sharp";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+
+// Hand-picked values in src/lib/colour-overrides.json always win over the sampled ones.
+const overrides = JSON.parse(readFileSync("src/lib/colour-overrides.json", "utf8"));
 
 const photos = {
   "project-designer-wall-belcastel-keshavnagar.jpg": [0.12, 0.2, 0.6, 0.45],
@@ -34,7 +37,8 @@ for (const [file, [x, y, w, h, mode]] of Object.entries(photos)) {
   // "vivid" mode favours the most saturated large colour (for striped or patterned walls)
   const score = (e) => (mode === "vivid" ? e.n * sat(e) ** 2 : e.n);
   const best = [...bins.values()].sort((a, c) => score(c) - score(a))[0];
-  out[file] = hex(best.r / best.n, best.g / best.n, best.b / best.n);
-  console.log(file, out[file]);
+  const sampled = hex(best.r / best.n, best.g / best.n, best.b / best.n);
+  out[file] = overrides[file] ?? sampled;
+  console.log(file, out[file], overrides[file] ? `(override; sampled ${sampled})` : "");
 }
 writeFileSync("src/lib/colours.json", JSON.stringify(out, null, 2) + "\n");

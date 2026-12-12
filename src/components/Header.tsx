@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { NAV } from "@/lib/site";
@@ -9,8 +10,9 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line backdrop-blur" style={{ background: "color-mix(in srgb, var(--page-bg) 90%, transparent)" }}>
       <div className="wrap flex h-[68px] items-center justify-between">
-        <Link href="/" aria-label="Paintocraft home" className="font-serif text-[28px] leading-none tracking-tight">
-          Paintocraft
+        <Link href="/" aria-label="Paintocraft home" className="flex items-center gap-3">
+          <Image src="/images/logo.png" alt="" width={372} height={290} priority className="h-10 w-auto brightness-0" />
+          <span className="font-serif text-[28px] leading-none tracking-tight">Paintocraft</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
           {NAV.map((n) => (
