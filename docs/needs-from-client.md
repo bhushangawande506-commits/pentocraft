@@ -12,3 +12,7 @@
 - Names and areas for gallery photos that have none (geometric colour wall, orange stripes, teal living room), so the "More work" grid can show them.
 - Founder photo and a short intro text from Vyomesh. Not shown anywhere on the site until supplied.
 - Business address and map location for the Contact page (the old site had none either).
+
+## Before/after photos (Home page slider)
+
+- [ ] Real before/after photos: the same wall from the same spot, before painting and after. The "before" image on the site is a digital mock-up and is captioned as one.
