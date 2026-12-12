@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { SITE } from "@/lib/site";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600"], display: "swap" });
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", weight: ["600", "700"], display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: { default: "Paintocraft | House painting & home improvement in Pune", template: "%s | Paintocraft Pune" },
+  description:
+    "House painting, designer walls, waterproofing and false ceilings in Pune. 30+ years in the paint industry, exact Excel quotations and a free site visit.",
+  openGraph: { siteName: "Paintocraft", locale: "en_IN", type: "website" },
+};
+export const viewport: Viewport = { themeColor: "#16202e" };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HousePainter",
+  name: "Paintocraft",
+  url: SITE.url,
+  telephone: SITE.phoneTel,
+  image: `${SITE.url}/images/project-designer-wall-belcastel-keshavnagar.jpg`,
+  description: "House painting and home improvement in Pune.",
+  address: { "@type": "PostalAddress", addressLocality: "Pune", addressRegion: "Maharashtra", addressCountry: "IN" },
+  areaServed: { "@type": "City", name: "Pune" },
+  sameAs: SITE.social.map((s) => s.href),
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${grotesk.variable}`}>
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <WhatsAppFloat />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </body>
+    </html>
+  );
+}
